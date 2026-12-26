@@ -26,7 +26,7 @@ async function check(folder, key) {
 
     const images = [info.icon, info.screenshot], downloads = [...(info.downloads || [])];
     for (const product of info.products || []) { images.push(product.icon); downloads.push(...product.downloads); }
-    for (const block of [...(info.sections || []).flatMap(section => section.content), ...(info.help || [])]) {
+    for (const block of [...(info.sections || []).flatMap(section => section.content), ...(info.help || []), ...(info.terms || [])]) {
         if (typeof block === 'string') continue;
         if (!KINDS.some(kind => block[kind])) wrong(`unknown content: ${JSON.stringify(block).slice(0, 80)}`);
         if (block.image) images.push(block.image);

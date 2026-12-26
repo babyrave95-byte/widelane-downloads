@@ -4,12 +4,17 @@
   "icon": { "file": "wltimer.webp", "width": 1200, "height": 900 },
   "intro": "A stage timer for live events. Run two clocks, show the time left in QLab and send messages to the stage.",
   "versions": [
+    { "version": "0.3.0", "date": "2026-12-26", "news": [
+      "NDI® output, so the stage picture can be sent over the network",
+      "Run a countdown faster or slower, and see the real time left",
+      "Entries can start PowerShell scripts (.ps1) on Windows"
+    ] },
     { "version": "0.2.0", "date": "2026-12-17", "news": [] }
   ],
   "downloads": [
-    { "label": "Mac", "detail": "Apple Silicon (M1 or later)", "size": "124 MB", "file": "WL-TIMER-{version}-mac-arm64.dmg" },
-    { "label": "Mac", "detail": "Intel", "size": "130 MB", "file": "WL-TIMER-{version}-mac-x64.dmg" },
-    { "label": "Windows", "detail": "64-bit", "size": "123 MB", "file": "WL-TIMER-{version}-win-x64.exe" }
+    { "label": "Mac", "detail": "Apple Silicon (M1 or later)", "size": "129 MB", "tag": "wl-timer-latest", "file": "WL-TIMER-mac-arm64.dmg" },
+    { "label": "Mac", "detail": "Intel", "size": "135 MB", "tag": "wl-timer-latest", "file": "WL-TIMER-mac-x64.dmg" },
+    { "label": "Windows", "detail": "64-bit", "size": "125 MB", "tag": "wl-timer-latest", "file": "WL-TIMER-win-x64.exe" }
   ],
   "requirements": "Free. Version {version}. Mac needs macOS 13 or later.",
   "screenshot": { "file": "wltimer-screen.jpg", "width": 1920, "height": 1200, "alt": "WL Timer control window with a stage preview, two timers and a QLab countdown" },
@@ -18,6 +23,8 @@
       { "list": [
         "Two separate timers for countdowns or time of day",
         "A countdown that follows the running cue in QLab 5",
+        "Run a countdown faster or slower, and see the real time left and when it ends",
+        "The stage picture as an NDI® source, made to use very little network traffic",
         "Messages and stage status on the stage display",
         "The clocks in a web browser on any phone, tablet or computer on the same network",
         "Control from Bitfocus Companion, use Stage Timer 2 module"
@@ -38,5 +45,11 @@
       "If a blue warning appears, click More info and then Run anyway."
     ] },
     "Not sure which Mac you have? Open the Apple menu › About This Mac. If it says Apple M1, M2 or similar, choose Apple Silicon."
+  ],
+  "terms": [
+    "By downloading or using WL Timer you accept these terms.",
+    "WL Timer is free and provided as is, without any warranty. As far as the law allows, Widelane, Vizrt NDI AB and their licensors are not liable for any damage, direct or indirect, that comes from using it.",
+    "WL Timer includes the NDI® library, copyright Vizrt NDI AB. You may not modify, reverse engineer, disassemble or recompile the NDI library or its protocols, work around its technical limits, or remove its notices. You must follow the export laws that apply, including those of the United States. If you develop products that use WL Timer's NDI output, you must follow the NDI SDK licence and pass on these NDI terms to your users.",
+    "NDI® is a registered trademark of Vizrt NDI AB. WL Timer is not made or endorsed by them. More about NDI: [ndi.video](https://ndi.video)"
   ]
 }
