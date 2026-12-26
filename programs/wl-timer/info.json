@@ -1,0 +1,42 @@
+{
+  "name": "WL Timer",
+  "description": "Free stage timer for Mac and Windows with two clocks, QLab countdowns and Companion control.",
+  "icon": { "file": "wltimer.webp", "width": 1200, "height": 900 },
+  "intro": "A stage timer for live events. Run two clocks, show the time left in QLab and send messages to the stage.",
+  "versions": [
+    { "version": "0.2.0", "date": "2026-12-17", "news": [] }
+  ],
+  "downloads": [
+    { "label": "Mac", "detail": "Apple Silicon (M1 or later)", "size": "124 MB", "file": "WL-TIMER-{version}-mac-arm64.dmg" },
+    { "label": "Mac", "detail": "Intel", "size": "130 MB", "file": "WL-TIMER-{version}-mac-x64.dmg" },
+    { "label": "Windows", "detail": "64-bit", "size": "123 MB", "file": "WL-TIMER-{version}-win-x64.exe" }
+  ],
+  "requirements": "Free. Version {version}. Mac needs macOS 13 or later.",
+  "screenshot": { "file": "wltimer-screen.jpg", "width": 1920, "height": 1200, "alt": "WL Timer control window with a stage preview, two timers and a QLab countdown" },
+  "sections": [
+    { "title": "What it does", "content": [
+      { "list": [
+        "Two separate timers for countdowns or time of day",
+        "A countdown that follows the running cue in QLab 5",
+        "Messages and stage status on the stage display",
+        "The clocks in a web browser on any phone, tablet or computer on the same network",
+        "Control from Bitfocus Companion, use Stage Timer 2 module"
+      ] }
+    ] }
+  ],
+  "help": [
+    "Your computer may warn you the first time, because the app is not registered with Apple or Microsoft.",
+    { "heading": "Mac" },
+    { "steps": [
+      "Open the downloaded file and drag WL TIMER to Applications.",
+      "Open WL TIMER and close the warning.",
+      "Go to System Settings › Privacy & Security, scroll down and click Open Anyway."
+    ] },
+    { "heading": "Windows" },
+    { "steps": [
+      "Open the downloaded file.",
+      "If a blue warning appears, click More info and then Run anyway."
+    ] },
+    "Not sure which Mac you have? Open the Apple menu › About This Mac. If it says Apple M1, M2 or similar, choose Apple Silicon."
+  ]
+}

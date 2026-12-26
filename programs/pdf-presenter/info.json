@@ -1,0 +1,41 @@
+{
+  "name": "PDF Presenter",
+  "description": "Present a PDF with a presenter view. Open it in the browser or download the app for Mac and Windows.",
+  "icon": { "file": "pdfviewer.png", "width": 1584, "height": 1168 },
+  "intro": "Show your slides on one screen and see the current and next slide on your own.",
+  "versions": [
+    { "version": "1.0.0", "date": "2026-12-17", "news": [] }
+  ],
+  "downloads": [
+    { "label": "Open in browser", "detail": "Nothing to install", "page": "pdfviewer.html", "primary": true },
+    { "label": "Download for Mac", "detail": "Apple Silicon and Intel", "size": "3 MB", "file": "Widelane-PDF-Presenter-{version}-mac.dmg" },
+    { "label": "Download for Windows", "detail": "64-bit", "size": "69 MB", "file": "Widelane-PDF-Presenter-{version}-win-x64.exe" }
+  ],
+  "requirements": "Free. App version {version}, for macOS 13 or later and Windows 10 or 11.",
+  "screenshot": { "file": "pdfpresenter-screen.jpg", "width": 1920, "height": 1080, "alt": "PDF Presenter with the current slide, the next slide and thumbnails of all slides" },
+  "sections": [
+    { "title": "What the app does", "content": [
+      { "list": [
+        "Shows the current slide, the next slide and thumbnails on your screen",
+        "Shows only the slide in fullscreen on the second display",
+        "Lets you choose the display for each view when you have three or more",
+        "Jumps to any slide: type its number and press Enter",
+        "Works without internet"
+      ] }
+    ] }
+  ],
+  "help": [
+    "Your computer may warn you the first time, because the app is not registered with Apple or Microsoft.",
+    { "heading": "Mac" },
+    { "steps": [
+      "Open the downloaded file and drag Widelane PDF Presenter to Applications.",
+      "Open Widelane PDF Presenter and close the warning.",
+      "Go to System Settings › Privacy & Security, scroll down and click Open Anyway."
+    ] },
+    { "heading": "Windows" },
+    { "steps": [
+      "Open the downloaded file. The app starts directly, with no installation.",
+      "If a blue warning appears, click More info and then Run anyway."
+    ] }
+  ]
+}
