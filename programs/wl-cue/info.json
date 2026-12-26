@@ -10,7 +10,7 @@
     ] }
   ],
   "downloads": [
-    { "label": "Download for Windows", "detail": "64-bit", "size": "54 MB", "file": "WL-Cue-{version}-win-x64.zip" }
+    { "label": "Download for Windows", "detail": "64-bit", "size": "55 MB", "file": "WL-Cue-{version}-win-x64.zip" }
   ],
   "requirements": "Free and open source. Version {version}.\nNeeds Windows 10 or later, a processor with AVX2 and a graphics driver with OpenGL 3.2.",
   "sections": [
