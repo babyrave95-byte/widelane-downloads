@@ -4,6 +4,9 @@
   "icon": { "file": "wltimer.webp", "width": 1200, "height": 900 },
   "intro": "A stage timer for live events. Run two clocks, show the time left in QLab and send messages to the stage.",
   "versions": [
+    { "version": "0.4.0", "date": "2026-12-26", "news": [
+      "Own module for Bitfocus Companion, with ready-made buttons that show time, colour and alerts"
+    ] },
     { "version": "0.3.0", "date": "2026-12-26", "news": [
       "NDI® output, so the stage picture can be sent over the network",
       "Run a countdown faster or slower, and see the real time left",
@@ -12,9 +15,9 @@
     { "version": "0.2.0", "date": "2026-12-17", "news": [] }
   ],
   "downloads": [
-    { "label": "Mac", "detail": "Apple Silicon (M1 or later)", "size": "129 MB", "tag": "wl-timer-latest", "file": "WL-TIMER-mac-arm64.dmg" },
-    { "label": "Mac", "detail": "Intel", "size": "135 MB", "tag": "wl-timer-latest", "file": "WL-TIMER-mac-x64.dmg" },
-    { "label": "Windows", "detail": "64-bit", "size": "125 MB", "tag": "wl-timer-latest", "file": "WL-TIMER-win-x64.exe" }
+    { "label": "Mac", "detail": "Apple Silicon (M1 or later)", "size": "128 MB", "file": "WL-TIMER-{version}-mac-arm64.dmg" },
+    { "label": "Mac", "detail": "Intel", "size": "135 MB", "file": "WL-TIMER-{version}-mac-x64.dmg" },
+    { "label": "Windows", "detail": "64-bit", "size": "124 MB", "file": "WL-TIMER-{version}-win-x64.exe" }
   ],
   "requirements": "Free. Version {version}. Mac needs macOS 13 or later.",
   "screenshot": { "file": "wltimer-screen.jpg", "width": 1920, "height": 1200, "alt": "WL Timer control window with a stage preview, two timers and a QLab countdown" },
@@ -27,8 +30,20 @@
         "The stage picture as an NDI® source, made to use very little network traffic",
         "Messages and stage status on the stage display",
         "The clocks in a web browser on any phone, tablet or computer on the same network",
-        "Control from Bitfocus Companion, use Stage Timer 2 module"
+        "Control from Bitfocus Companion, with buttons that show what the timer is doing"
       ] }
+    ] },
+    { "title": "Bitfocus Companion module", "content": [
+      "Control WL Timer from a Stream Deck. The buttons show time, colour, progress, alerts and overtime. There are ready-made buttons for both timers, messages, stage status, QLab, web screens and NDI.",
+      { "downloads": [
+        { "label": "Download Companion module", "detail": "Version 1.0.0", "size": "39 kB", "file": "widelane-wltimer-1.0.0.tgz" }
+      ] },
+      { "steps": [
+        "Open Companion on the computer where it runs. Go to Modules › Import module package and choose the downloaded file. Do not unpack it.",
+        "Go to Connections, add Widelane: WL TIMER and enter the IP address of the computer with WL Timer. The port is 4872.",
+        "Go to Buttons › Presets › WL_TIMER and drag out the buttons you want."
+      ] },
+      { "note": "Needs WL Timer 0.4.0 or later and Companion 4.0 or later. The connection has no password, so use it on a network you trust." }
     ] }
   ],
   "help": [
