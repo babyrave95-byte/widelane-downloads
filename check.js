@@ -4,7 +4,7 @@
 const fs = require('fs');
 const path = require('path');
 const FILES = 'https://github.com/babyrave95-byte/widelane-downloads/releases/download/';
-const ON_THE_SITE = ['wltimer.webp', 'wltimer-screen.jpg', 'pdfviewer.png', 'pdfpresenter-screen.jpg', 'wlcplayer.png', 'wlctranscoder.png'];
+const ON_THE_SITE = ['wltimer.webp', 'wltimer-screen.jpg', 'pdfviewer.png', 'pdfpresenter-screen.jpg', 'wlcplayer.png', 'wlctranscoder.png', 'wlcue.png'];
 const KINDS = ['heading', 'note', 'list', 'steps', 'table', 'bars', 'downloads', 'image'];
 const problems = [];
 
