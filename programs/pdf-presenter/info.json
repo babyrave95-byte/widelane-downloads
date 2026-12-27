@@ -4,6 +4,9 @@
   "icon": { "file": "pdfviewer.png", "width": 1584, "height": 1168 },
   "intro": "Show your slides on one screen and see the current and next slide on your own.",
   "versions": [
+    { "version": "1.1.0", "date": "2026-12-28", "news": [
+      "Control it from Bitfocus Companion, with a module of its own"
+    ] },
     { "version": "1.0.0", "date": "2026-12-17", "news": [] }
   ],
   "downloads": [
@@ -12,6 +15,17 @@
     { "label": "Download for Windows", "detail": "64-bit", "size": "69 MB", "file": "Widelane-PDF-Presenter-{version}-win-x64.exe" }
   ],
   "requirements": "Free. App version {version}, for macOS 13 or later and Windows 10 or 11.",
+  "companion": {
+    "version": "1.0.0", "size": "30 kB", "file": "widelane-pdfpresenter-1.0.0.tgz",
+    "text": "Control the PDF Presenter app from a Stream Deck. There are ready-made buttons for next, back, fullscreen and every slide. The button of the slide that shows turns green.",
+    "steps": [
+      "Open Companion on the computer where it runs. Go to Modules › Import module package and choose the downloaded file. Do not unpack it.",
+      "If Companion runs on another computer, open the Companion menu in PDF Presenter and choose The whole network. The menu then shows the address.",
+      "In Companion, go to Connections, add Widelane: PDF Presenter and enter the address. The port is 4875.",
+      "Go to Buttons › Presets › PDF Presenter and drag out the buttons you want."
+    ],
+    "note": "Works with the app for Mac and Windows, not with the version in the browser. Needs PDF Presenter 1.1.0 or later and Companion 4.0 or later. The connection has no password, so use it on a network you trust."
+  },
   "screenshot": { "file": "pdfpresenter-screen.jpg", "width": 1920, "height": 1080, "alt": "PDF Presenter with the current slide, the next slide and thumbnails of all slides" },
   "sections": [
     { "title": "What the app does", "content": [
