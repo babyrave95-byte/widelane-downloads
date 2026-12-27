@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Widelane PDF Presenter</title>
+    <!-- Favicon -->
+    <link rel="icon" href="logo.png" type="image/png">
+    <!-- Tailwind CSS for UI layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- PDF.js for rendering PDF files -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    <style>
+        .slider-thumb::-webkit-slider-thumb {
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #3b82f6;
+            cursor: pointer;
+        }
+        .donate-bubble {
+            position: fixed;
+            bottom: clamp(14px, 2.5vw, 25px);
+            right: clamp(14px, 2.5vw, 25px);
+            z-index: 9999;
+            background: #ff4747;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: clamp(12px, 2.5vw, 14px);
+            box-shadow: 0 4px 15px rgba(255, 71, 71, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s, background 0.2s;
+            animation: pulse-red 2s infinite;
+        }
+        .donate-bubble:hover { transform: scale(1.1); background: #ff5e5e; }
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255, 71, 71, 0); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 71, 71, 0); }
+            0% { box-shadow: 0 0 0 0 rgba(255, 71, 71, 0.7); }
+        }
+        @media (max-width: 600px) {
+            .donate-bubble { left: 50%; right: auto; transform: translateX(-50%); width: max-content; }
+            .donate-bubble:hover { transform: translateX(-50%) scale(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 h-screen flex flex-col overflow-hidden select-none font-sans m-0 p-0">
+
+    <!-- Top Toolbar / Upload Screen -->
+    <header id="upload-screen" class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+        <div class="max-w-md w-full bg-slate-900 border border-slate-800 p-8 rounded-2xl shadow-2xl">
+            <div class="w-20 h-20 bg-slate-800/80 rounded-2xl flex items-center justify-center mx-auto mb-4 overflow-hidden border border-slate-700/50 shadow-inner">
+                <img src="pdfviewer.png" alt="Widelane PDFviewer Logo" class="w-full h-full object-contain p-1.5">
+            </div>
+            <h1 class="text-2xl font-bold mb-2">Widelane PDF Presenter</h1>
+            <p class="text-slate-400 text-sm mb-6">Upload a PDF presentation to launch the dual-window Presenter View.</p>
+            
+            <label class="block w-full py-3 px-4 bg-blue-600 hover:bg-blue-500 text-white font-medium rounded-xl cursor-pointer transition shadow-lg shadow-blue-600/30">
+                <span>Select PDF File</span>
+                <input type="file" id="pdf-upload" accept="application/pdf" class="hidden">
+            </label>
+        </div>
+        <a href="https://www.paypal.com/donate/?hosted_button_id=MWU6YBFP2J5QS" target="_blank" class="donate-bubble">Do you want to donate?</a>
+    </header>
+
+    <!-- Main Controller UI (Hidden until PDF is loaded) -->
+    <div id="controller-screen" class="hidden flex-1 flex flex-col h-screen overflow-hidden">
+        <!-- Top Nav Bar -->
+        <div id="top-nav-bar" class="bg-slate-900 border-b border-slate-800 px-6 py-3 flex items-center justify-between shrink-0">
+            <div class="flex items-center space-x-4">
+                <div id="nav-logo-container" class="w-8 h-8 rounded-lg overflow-hidden bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+                    <img src="pdfviewer.png" alt="Logo" class="w-full h-full object-contain p-0.5">
+                </div>
+                <span class="font-semibold text-slate-200" id="file-name">presentation.pdf</span>
+                <span class="bg-slate-800 text-slate-300 text-xs px-2.5 py-1 rounded-full font-mono" id="slide-counter-badge">Slide 1 / 1</span>
+            </div>
+            <div class="flex items-center space-x-3">
+                <button id="btn-open-presenter" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl text-sm font-medium transition shadow-md flex items-center space-x-2">
+                    <span>Open Presenter View</span>
+                </button>
+                <button id="btn-fullscreen-main" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2 rounded-xl text-sm font-medium transition">
+                    Fullscreen Main
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Display Viewport -->
+        <div class="flex-1 bg-slate-950 flex items-center justify-center p-8 relative overflow-hidden min-h-0">
+            <div class="relative bg-black rounded-xl overflow-hidden shadow-2xl border border-slate-800 flex items-center justify-center max-h-full max-w-full">
+                <canvas id="main-canvas" class="max-h-[75vh] object-contain"></canvas>
+            </div>
+            
+            <!-- Floating Navigation Controls -->
+            <div class="absolute bottom-6 bg-slate-900/90 backdrop-blur border border-slate-700/60 px-5 py-2.5 rounded-2xl flex items-center space-x-6 shadow-2xl">
+                <button id="btn-prev" class="text-slate-300 hover:text-white font-medium px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 transition">← Prev</button>
+                <span id="slide-counter-text" class="font-mono text-sm tracking-widest text-slate-300">1 / 1</span>
+                <button id="btn-next" class="text-slate-300 hover:text-white font-medium px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 transition">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Presentation Output Window Container (Popup target) -->
+    <div id="presenter-template" class="hidden">
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Widelane PDFviewer - Presenter View</title>
+            <link rel="icon" href="pdfviewer.png" type="image/png">
+            <script src="https://cdn.tailwindcss.com"></script>
+            <style>
+                .slider-thumb::-webkit-slider-thumb {
+                    appearance: none;
+                    width: 14px;
+                    height: 14px;
+                    border-radius: 50%;
+                    background: #3b82f6;
+                    cursor: pointer;
+                }
+            </style>
+        </head>
+        <body class="bg-slate-950 text-slate-100 h-screen flex flex-col overflow-hidden select-none font-sans m-0 p-0">
+            <!-- Header bar -->
+            <div class="bg-slate-900 border-b border-slate-800 px-4 py-2 flex items-center justify-between shrink-0 h-12">
+                <div class="flex items-center space-x-3">
+                    <div class="w-7 h-7 rounded bg-slate-800 border border-slate-700 overflow-hidden flex items-center justify-center shrink-0">
+                        <img src="pdfviewer.png" alt="Logo" class="w-full h-full object-contain p-0.5">
+                    </div>
+                    <span class="text-xs uppercase tracking-wider text-blue-400 font-bold bg-blue-500/10 px-2.5 py-1 rounded">Widelane Presenter</span>
+                    <span id="p-slide-counter" class="font-mono text-sm font-semibold bg-slate-800 px-3 py-1 rounded text-slate-200">1 / 1</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-xs text-slate-400 flex items-center space-x-2">
+                        <span>Layout Split:</span>
+                        <input type="range" id="p-split-slider" min="15" max="85" value="50" class="w-24 accent-blue-500 cursor-pointer">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full Split View (Current & Next Slide) -->
+            <div id="p-split-container" class="flex-1 flex flex-col md:flex-row p-3 gap-3 overflow-hidden min-h-0 shrink">
+                <!-- Current Slide Pane -->
+                <div id="p-pane-current" class="flex-1 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col overflow-hidden shadow-xl min-w-[120px] min-h-0">
+                    <div class="bg-slate-800/50 px-4 py-1.5 border-b border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-400 flex justify-between items-center shrink-0">
+                        <span>Current Slide</span>
+                        <span id="p-current-num" class="font-mono text-slate-300">Slide 1</span>
+                    </div>
+                    <div class="flex-1 flex items-center justify-center p-2 overflow-hidden relative bg-slate-950 min-h-0">
+                        <canvas id="p-canvas-current" class="max-h-full max-w-full object-contain shadow-md rounded"></canvas>
+                    </div>
+                </div>
+
+                <!-- Next Slide Pane -->
+                <div id="p-pane-next" class="flex-1 bg-slate-900 border border-slate-800 rounded-2xl flex flex-col overflow-hidden shadow-xl min-w-[120px] min-h-0">
+                    <div class="bg-slate-800/50 px-4 py-1.5 border-b border-slate-800 text-xs font-semibold uppercase tracking-wider text-slate-400 flex justify-between items-center shrink-0">
+                        <span>Next Slide</span>
+                        <span id="p-next-num" class="font-mono text-slate-300">Slide 2</span>
+                    </div>
+                    <div class="flex-1 flex items-center justify-center p-2 overflow-hidden relative bg-slate-950 min-h-0">
+                        <canvas id="p-canvas-next" class="max-h-full max-w-full object-contain shadow-md rounded opacity-90"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Thumbnail Tray -->
+            <div class="h-28 bg-slate-900 border-t border-slate-800 px-4 py-2 flex items-center overflow-x-auto space-x-2.5 shrink-0" id="p-thumbnail-container">
+                <!-- Injected via JavaScript -->
+            </div>
+        </body>
+        </html>
+    </div>
+
+    <!-- Application Logic Script -->
+    <script>
+        let pdfDoc = null;
+        let totalPages = 0;
+        let currentSlide = 1;
+        let presenterWindow = null;
+        let inputBuffer = "";
+        let inputTimer = null;
+        const pageImageCache = new Map(); // Sparar färdiga bildobjekt per sida för permanent felfri visning
+
+        const uploadInput = document.getElementById('pdf-upload');
+        const uploadScreen = document.getElementById('upload-screen');
+        const controllerScreen = document.getElementById('controller-screen');
+        const fileNameEl = document.getElementById('file-name');
+        const mainCanvas = document.getElementById('main-canvas');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+        const btnOpenPresenter = document.getElementById('btn-open-presenter');
+        const btnFullscreenMain = document.getElementById('btn-fullscreen-main');
+        const slideCounterBadge = document.getElementById('slide-counter-badge');
+        const slideCounterText = document.getElementById('slide-counter-text');
+        const navLogoContainer = document.getElementById('nav-logo-container');
+
+        // Handle File Upload
+        uploadInput.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            fileNameEl.textContent = file.name;
+            const arrayBuffer = await file.arrayBuffer();
+            
+            try {
+                pdfDoc = await pdfjsLib.getDocument({
+                    data: arrayBuffer,
+                    cMapUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/cmaps/',
+                    cMapPacked: true,
+                    standardFontDataUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/standard_fonts/'
+                }).promise;
+
+                totalPages = pdfDoc.numPages;
+                currentSlide = 1;
+                pageImageCache.clear();
+
+                uploadScreen.classList.add('hidden');
+                controllerScreen.classList.remove('hidden');
+
+                await renderAllViews();
+            } catch (err) {
+                alert('Error loading PDF file. Please ensure it is a valid PDF.');
+                console.error(err);
+            }
+        });
+
+        // Navigation controls
+        btnPrev.addEventListener('click', () => {
+            if (currentSlide > 1) {
+                currentSlide--;
+                renderAllViews();
+            }
+        });
+
+        btnNext.addEventListener('click', () => {
+            if (currentSlide < totalPages) {
+                currentSlide++;
+                renderAllViews();
+            }
+        });
+
+        // Numeric jump and keyboard navigation handler
+        function handleGlobalKeydown(e) {
+            if (!pdfDoc) return;
+
+            if (e.key >= '0' && e.key <= '9') {
+                inputBuffer += e.key;
+                if (inputTimer) clearTimeout(inputTimer);
+                inputTimer = setTimeout(() => {
+                    inputBuffer = "";
+                }, 2000);
+                return;
+            }
+
+            if (e.key === 'Enter') {
+                if (inputTimer) clearTimeout(inputTimer);
+                if (inputBuffer.length > 0) {
+                    const targetSlide = parseInt(inputBuffer, 10);
+                    inputBuffer = "";
+                    if (targetSlide >= 1 && targetSlide <= totalPages) {
+                        currentSlide = targetSlide;
+                        renderAllViews();
+                    }
+                }
+                return;
+            }
+
+            if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+                if (currentSlide < totalPages) { currentSlide++; renderAllViews(); }
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                if (currentSlide > 1) { currentSlide--; renderAllViews(); }
+            }
+        }
+
+        document.addEventListener('keydown', handleGlobalKeydown);
+
+        btnFullscreenMain.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                mainCanvas.requestFullscreen().catch(err => console.error(err));
+            } else {
+                document.exitFullscreen();
+            }
+        });
+
+        // Hide/Show logo in top nav based on full screen state
+        document.addEventListener('fullscreenchange', () => {
+            if (document.fullscreenElement) {
+                navLogoContainer.classList.add('hidden');
+            } else {
+                navLogoContainer.classList.remove('hidden');
+            }
+        });
+
+        // Open Presenter View Window
+        btnOpenPresenter.addEventListener('click', () => {
+            if (presenterWindow && !presenterWindow.closed) {
+                presenterWindow.closed = false;
+                presenterWindow.focus();
+                return;
+            }
+
+            presenterWindow = window.open('', 'PresenterWindow', 'width=1280,height=800');
+            const templateHtml = document.getElementById('presenter-template').innerHTML;
+            presenterWindow.document.open();
+            presenterWindow.document.write(templateHtml);
+            presenterWindow.document.close();
+
+            presenterWindow.onload = () => {
+                initPresenterWindowScripts();
+                renderPresenterWindow();
+            };
+        });
+
+        // Ritar PDF-sidan som en skarp bild (rasteriserad bildbuffert) vilket permanent undviker font- och fyrkantsbuggar
+        async function renderPageToCanvas(pageNum, canvas, renderScale = 2.5) {
+            if (!pdfDoc || pageNum < 1 || pageNum > totalPages) {
+                const ctx = canvas.getContext('2d');
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                canvas.width = 300;
+                canvas.height = 200;
+                canvas.style.width = '100%';
+                canvas.style.height = '100%';
+                ctx.fillStyle = '#0f172a';
+                ctx.fillRect(0, 0, 300, 200);
+                ctx.fillStyle = '#64748b';
+                ctx.font = '14px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('End of Presentation', 150, 105);
+                return;
+            }
+
+            const cacheKey = `${pageNum}_${renderScale}`;
+            const context = canvas.getContext('2d');
+
+            if (pageImageCache.has(cacheKey)) {
+                const imgBitmap = pageImageCache.get(cacheKey);
+                canvas.width = imgBitmap.width;
+                canvas.height = imgBitmap.height;
+                context.clearRect(0, 0, canvas.width, canvas.height);
+                context.drawImage(imgBitmap, 0, 0);
+                return;
+            }
+
+            const page = await pdfDoc.getPage(pageNum);
+            const viewport = page.getViewport({ scale: renderScale });
+            
+            // Skapa temporär offscreen-canvas för att bränna sidan till en bild
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.height = viewport.height;
+            tempCanvas.width = viewport.width;
+            const tempCtx = tempCanvas.getContext('2d');
+
+            await page.render({
+                canvasContext: tempCtx,
+                viewport: viewport,
+                enableWebGL: false,
+                renderInteractiveForms: false
+            }).promise;
+
+            // Konvertera till ImageBitmap för maximal prestanda och permanent bildlagring
+            try {
+                const bitmap = await createImageBitmap(tempCanvas);
+                pageImageCache.set(cacheKey, bitmap);
+                
+                canvas.width = bitmap.width;
+                canvas.height = bitmap.height;
+                context.clearRect(0, 0, canvas.width, canvas.height);
+                context.drawImage(bitmap, 0, 0);
+            } catch (e) {
+                // Fallback om createImageBitmap inte stöds fullt ut i någon äldre miljö
+                canvas.width = tempCanvas.width;
+                canvas.height = tempCanvas.height;
+                context.clearRect(0, 0, canvas.width, canvas.height);
+                context.drawImage(tempCanvas, 0, 0);
+            }
+        }
+
+        async function renderAllViews() {
+            const counterStr = `${currentSlide} / ${totalPages}`;
+            slideCounterBadge.textContent = `Slide ${counterStr}`;
+            slideCounterText.textContent = counterStr;
+
+            await renderPageToCanvas(currentSlide, mainCanvas, 2.5);
+
+            if (presenterWindow && !presenterWindow.closed && presenterWindow.document) {
+                renderPresenterWindow();
+            }
+        }
+
+        async function renderPresenterWindow() {
+            if (!presenterWindow || presenterWindow.closed) return;
+            const pDoc = presenterWindow.document;
+
+            pDoc.getElementById('p-slide-counter').textContent = `${currentSlide} / ${totalPages}`;
+            pDoc.getElementById('p-current-num').textContent = `Slide ${currentSlide}`;
+            pDoc.getElementById('p-next-num').textContent = currentSlide < totalPages ? `Slide ${currentSlide + 1}` : 'End';
+
+            const pCanvasCurrent = pDoc.getElementById('p-canvas-current');
+            const pCanvasNext = pDoc.getElementById('p-canvas-next');
+
+            await Promise.all([
+                renderPageToCanvas(currentSlide, pCanvasCurrent, 2.5),
+                renderPageToCanvas(currentSlide + 1, pCanvasNext, 2.5)
+            ]);
+
+            // Render bottom thumbnail tray dynamically
+            const thumbContainer = pDoc.getElementById('p-thumbnail-container');
+            thumbContainer.innerHTML = '';
+
+            const containerWidth = thumbContainer.clientWidth || 1000;
+            const thumbCardWidth = 78;
+            const maxVisibleThumbs = Math.max(5, Math.floor(containerWidth / thumbCardWidth));
+            const halfWindow = Math.floor(maxVisibleThumbs / 2);
+
+            let startIdx = Math.max(1, currentSlide - halfWindow);
+            let endIdx = Math.min(totalPages, startIdx + maxVisibleThumbs - 1);
+
+            if (endIdx === totalPages) {
+                startIdx = Math.max(1, totalPages - maxVisibleThumbs + 1);
+            }
+
+            for (let i = startIdx; i <= endIdx; i++) {
+                const thumbWrapper = pDoc.createElement('div');
+                const isCurrent = (i === currentSlide);
+                
+                thumbWrapper.className = `flex flex-col items-center cursor-pointer p-1 rounded-lg transition shrink-0 ${
+                    isCurrent ? 'bg-blue-600/30 border-2 border-blue-500 shadow-md' : 'bg-slate-800 hover:bg-slate-700 border border-slate-700'
+                }`;
+                thumbWrapper.style.width = '70px';
+
+                const thumbCanvas = pDoc.createElement('canvas');
+                thumbCanvas.className = 'w-full h-10 object-contain rounded bg-black mb-1';
+                thumbWrapper.appendChild(thumbCanvas);
+
+                const label = pDoc.createElement('span');
+                label.className = `text-[10px] font-mono ${isCurrent ? 'text-blue-300 font-bold' : 'text-slate-400'}`;
+                label.textContent = `${i}`;
+                thumbWrapper.appendChild(label);
+
+                thumbWrapper.onclick = () => {
+                    currentSlide = i;
+                    renderAllViews();
+                };
+
+                thumbContainer.appendChild(thumbWrapper);
+                renderPageToCanvas(i, thumbCanvas, 0.4);
+            }
+
+            const activeThumb = thumbContainer.querySelector('.border-blue-500');
+            if (activeThumb) {
+                activeThumb.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+            }
+        }
+
+        function initPresenterWindowScripts() {
+            const pDoc = presenterWindow.document;
+
+            const splitSlider = pDoc.getElementById('p-split-slider');
+            const paneCurrent = pDoc.getElementById('p-pane-current');
+            const paneNext = pDoc.getElementById('p-pane-next');
+
+            splitSlider.addEventListener('input', (e) => {
+                const val = e.target.value;
+                paneCurrent.style.flex = `${val}`;
+                paneNext.style.flex = `${100 - val}`;
+            });
+
+            presenterWindow.addEventListener('keydown', (e) => {
+                handleGlobalKeydown(e);
+                renderPresenterWindow();
+            });
+
+            let resizeTimer = null;
+            presenterWindow.addEventListener('resize', () => {
+                if (resizeTimer) clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    renderPresenterWindow();
+                }, 150);
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Widelane LED TOOL</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <script src="html2canvas.min.js"></script>
+    <script src="jszip.min.js"></script>
+    <script src="FileSaver.min.js"></script>
+    <style>
+        :root { --bg: #0b0d14; --panel: #161925; --sig: #ff4747; --pwr: #ffcc00; --text: #e0e0e0; --accent: #00f2ff; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; display: flex; height: 100vh; overflow: hidden; }
+        
+        #sidebar { width: 440px; background: var(--panel); border-right: 1px solid #333; display: flex; flex-direction: column; z-index: 100; flex-shrink: 0; height: 100%; overflow: hidden; }
+        .sidebar-header { background: #1c2135; font-weight: bold; padding: 15px; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+        
+        #screen-list { flex: 1 1 30%; overflow-y: auto; padding: 10px; border-bottom: 1px solid #333; }
+        .screen-card { background: #1f2335; border: 1px solid #444; border-radius: 8px; padding: 12px; margin-bottom: 10px; cursor: pointer; position: relative; }
+        .screen-card.active { border-color: var(--accent); box-shadow: 0 0 10px rgba(0, 242, 255, 0.2); }
+        .screen-card-stats { display: flex; gap: 10px; margin-top: 5px; font-size: 11px; color: var(--accent); font-weight: bold; }
+        
+        #edit-controls { display: flex; flex-direction: column; flex: 1 1 70%; padding: 15px; overflow: hidden; background: #131620; }
+        #local-path-editor { flex: 1; overflow-y: auto; margin-top: 10px; padding-right: 5px; }
+        
+        #main { flex: 1; display: flex; flex-direction: column; background: #07080c; position: relative; overflow: hidden; }
+        .toolbar { background: #1c2135; padding: 10px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #333; z-index: 110; font-size: 12px; flex-shrink: 0; }
+        
+        #viewport { flex: 1; overflow: hidden; background-image: radial-gradient(#222 1px, transparent 1px); background-size: 40px 40px; cursor: grab; position: relative; }
+        #export-container { position: absolute; transform-origin: 0 0; background: #07080c; }
+        
+        .canvas-boundary { position: absolute; border: 2px dashed var(--accent); top: 0; left: 0; pointer-events: none; z-index: 1; box-sizing: border-box; }
+        .canvas-hud { position: absolute; bottom: 80px; right: 20px; text-align: right; color: var(--accent); z-index: 100; pointer-events: none; }
+        .canvas-hud h2 { margin: 0; font-size: 28px; text-transform: uppercase; letter-spacing: 2px; }
+
+        .grid-container { position: absolute; background: #111; outline: 1px solid #555; z-index: 5; transition: opacity 0.3s; }
+        .grid-container.faded { opacity: 0.3; pointer-events: none; }
+        
+        .center-branding { position: absolute; top: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0.25; pointer-events: none; z-index: 50; color: white; text-align: center; }
+        .res-wrapper { position: absolute; top: 0; left: 0; display: flex; justify-content: flex-end; align-items: flex-end; padding: 5px 8px; box-sizing: border-box; pointer-events: none; z-index: 60; }
+        .screen-res-label-inner { font-size: 16px; font-weight: 900; color: var(--accent); text-shadow: 2px 2px 4px rgba(0,0,0,0.8); background: rgba(0,0,0,0.5); padding: 2px 6px; border-radius: 4px; pointer-events: none; }
+
+        .tile { position: absolute; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.05); }
+        .tile:hover { border: 1px solid var(--accent); z-index: 20; }
+        .coord-label, .res-label { color: white; position: absolute; pointer-events: none; }
+        .coord-label { font-size: 10px; opacity: 0.6; bottom: 2px; right: 4px; font-weight: bold; }
+        .res-label { font-size: 11px; opacity: 0.5; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+        .start-px-label { font-size: 14px; color: var(--accent); position: absolute; bottom: 4px; left: 4px; font-weight: 900; pointer-events: none; text-shadow: 1px 1px 3px black; }
+
+        svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; overflow: visible; }
+        polyline { fill: none; stroke-linejoin: round; stroke-linecap: round; transition: stroke-width 0.2s, opacity 0.2s; }
+        
+        .node-mark { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; z-index: 35; color: black; transform: translate(-50%, -50%); border: 1px solid rgba(0,0,0,0.3); pointer-events: none; }
+        .run-header { position: absolute; font-weight: bold; border-radius: 2px; white-space: nowrap; z-index: 60; pointer-events: none; box-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+
+        input, select { background: #0b0d14; border: 1px solid #444; color: white; padding: 3px; border-radius: 4px; font-size: 11px; }
+        .no-spin::-webkit-inner-spin-button, .no-spin::-webkit-outer-spin-button, .no-spin { -webkit-appearance: none; -moz-appearance: textfield; margin: 0; }
+
+        .btn { border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 11px; transition: 0.2s; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-blue { background: #007bff; color: white; }
+        .btn-mini { padding: 2px 5px; font-size: 10px; background: #444; color: #fff; }
+        
+        .path-row { padding: 5px; margin-bottom: 5px; border-radius: 4px; font-size: 11px; display: flex; align-items: center; gap: 4px; border: 1px solid #444; cursor: pointer; }
+        .path-row:hover { border-color: var(--accent); background: rgba(0, 242, 255, 0.05); }
+
+        .donate-bubble {
+            position: fixed; bottom: 25px; right: 25px; z-index: 9999;
+            background: #ff4747; color: white; padding: 12px 20px;
+            border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 14px;
+            box-shadow: 0 4px 15px rgba(255, 71, 71, 0.4); display: flex; align-items: center; justify-content: center;
+            transition: transform 0.3s, background 0.2s; animation: pulse-red 2s infinite;
+        }
+        .donate-bubble:hover { transform: scale(1.1); background: #ff5e5e; }
+        @keyframes pulse-red { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 71, 71, 0); } 70% { box-shadow: 0 0 0 10px rgba(255, 71, 71, 0); } 0% { box-shadow: 0 0 0 0 rgba(255, 71, 71, 0.7); } }
+    </style>
+</head>
+<body>
+
+<div id="sidebar">
+    <div class="sidebar-header"><span>WIDELANE LED TOOL</span><button class="btn btn-blue" onclick="addScreen()">+ Screen</button></div>
+    <div id="screen-list"></div>
+    <div id="edit-controls" style="display:none;">
+        <div style="font-weight:bold; color:var(--accent); margin-bottom:10px; display:flex; gap:5px; flex-shrink: 0;">Name: <input type="text" id="e-name" style="flex:1;" oninput="updateSelectedScreen()"></div>
+        
+        <div style="display:flex; align-items:center; gap:4px; margin-bottom:8px; flex-shrink: 0; font-size:11px;">
+            <span>Type:</span><select id="e-type" onchange="applyPanelType()" style="flex:1; min-width:0;"></select>
+            <div>mm:<input type="number" id="e-mW" class="no-spin" style="width:32px; margin-left:2px;" onchange="updateSelectedScreen()">x<input type="number" id="e-mH" class="no-spin" style="width:32px" onchange="updateSelectedScreen()"></div>
+            <button class="btn btn-mini" onclick="savePanelType()" title="Save this panel in the list">Save type</button>
+            <button class="btn btn-mini" id="type-delete" style="background:#600;" onclick="deletePanelType()" title="Remove this type from the list">×</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:2px; margin-bottom:8px; flex-shrink: 0; font-size:11px;">
+            <div>Grid:<input type="number" id="e-gW" style="width:30px; margin-left:2px;" class="no-spin" onchange="updateSelectedScreen()">x<input type="number" id="e-gH" style="width:30px" class="no-spin" onchange="updateSelectedScreen()"></div>
+            <div>Config:<select id="e-config" onchange="updateSelectedScreen()" style="width:70px; margin-left:2px;"><option value="full">Full</option><option value="topHalf">Half Top</option><option value="bottomHalf">Half Bot</option></select></div>
+            <div>Panel:<input type="number" id="e-pW" class="no-spin" style="width:32px; margin-left:2px;" onchange="updateSelectedScreen()">x<input type="number" id="e-pH" class="no-spin" style="width:32px" onchange="updateSelectedScreen()"></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:2px; margin-bottom:10px; flex-shrink: 0; font-size:11px;">
+            <div>Start: X<input type="number" id="e-sX" class="no-spin" style="width:35px" onchange="updateSelectedScreen()"> Y<input type="number" id="e-sY" class="no-spin" style="width:35px" onchange="updateSelectedScreen()"></div>
+            <div>W/P:<input type="number" id="e-watt" class="no-spin" style="width:35px; margin-left:2px;" onchange="updateSelectedScreen()"></div>
+            <div>kg/P:<input type="number" id="e-kg" class="no-spin" style="width:35px; margin-left:2px;" onchange="updateSelectedScreen()"></div>
+        </div>
+
+        <div style="display:flex; gap:5px; flex-shrink: 0;"><button class="btn" style="background:var(--sig); color:white; flex:1" onclick="addPath('signal')">+ Data</button><button class="btn" style="background:var(--pwr); color:black; flex:1" onclick="addPath('power')">+ Power</button></div>
+        <div id="local-path-editor"></div>
+    </div>
+</div>
+
+<div id="main">
+    <div class="toolbar">
+        <strong>PROJECT:</strong> <input type="text" id="projTitle" value="NEW PROJECT" oninput="renderWorkspace(); save();" style="width: 150px; font-weight: bold; border-color: var(--accent);">
+        <input type="number" id="canW" class="no-spin" value="3840" oninput="renderWorkspace(); save();" style="width:50px"> x <input type="number" id="canH" class="no-spin" value="2160" oninput="renderWorkspace(); save();" style="width:50px">
+        <label><input type="checkbox" id="showTileRes" checked onchange="renderWorkspace()"> Resolution</label>
+        <label><input type="checkbox" id="showCoords" checked onchange="renderWorkspace()"> Coordinate</label>
+        <label style="color:var(--accent);"><input type="checkbox" id="showLogos" onchange="renderWorkspace(); save();"> Logo</label>
+        <button class="btn btn-mini" onclick="$('logoInput').click()">Upload Logo</button>
+        <input type="file" id="logoInput" style="display:none" accept="image/*" onchange="handleLogoUpload(event)">
+
+        <div style="margin-left:auto; display:flex; gap:5px;">
+            <button class="btn btn-blue" onclick="saveToFile()">Save JSON</button>
+            <button class="btn" onclick="$('f').click()">Load</button>
+            <input type="file" id="f" style="display:none" onchange="loadFromFile(event)">
+            <button class="btn" id="export-btn" style="background:#28a745; color:white;" onclick="exportToZip()">Export ZIP</button>
+            <button class="btn btn-red" onclick="resetAll()">Reset</button>
+            <select id="viewFilter" onchange="renderWorkspace()" style="width:100px"><option value="all">View: All</option></select>
+        </div>
+    </div>
+    <div id="viewport"><div id="export-container"><div id="workspace-base"></div></div></div>
+</div>
+
+<a href="https://www.paypal.com/donate/?hosted_button_id=MWU6YBFP2J5QS" target="_blank" class="donate-bubble" id="donate-bubble">Do you want to donate?</a>
+
+<script>
+    // --- HELPER FUNCTIONS ---
+    const $ = id => document.getElementById(id);
+    const el = (tag, cls, html, parent, styles) => {
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (html) e.innerHTML = html;
+        if (styles) Object.assign(e.style, styles);
+        if (parent) parent.appendChild(e);
+        return e;
+    };
+
+    let screens = [], activeScreenIdx = -1, activePathIdx = -1, hoverPathIdx = -1;
+    let isDrawing = false, isPanning = false, customLogoSrc = null, logoRatio = 1, zoom = 0.5, panX = 100, panY = 100;
+
+    // Data from the makers. kg and watt (max) are per panel. halfW and halfKg are for the maker's own half panel.
+    const panelLibrary = [
+        { name: 'Absen Polaris Pro 2.5', pW: 200, pH: 200, mW: 500, mH: 500, watt: 170, kg: 9.6 },
+        { name: 'ROE Topaz 1.95', pW: 256, pH: 256, mW: 500, mH: 500, watt: 140, kg: 8.3 },
+        { name: 'ROE Ruby 2.6', pW: 192, pH: 192, mW: 500, mH: 500, watt: 160, kg: 8.5 },
+        { name: 'ROE Ruby 2.6F', pW: 192, pH: 192, mW: 500, mH: 500, watt: 210, kg: 8.02 },
+        { name: 'ROE Black Quartz 4.6', pW: 108, pH: 216, mW: 500, mH: 1000, watt: 370, kg: 22, halfW: 190, halfKg: 9.8 },
+        { name: 'ROE Black Quartz 6.2', pW: 80, pH: 160, mW: 500, mH: 1000, watt: 450, kg: 22, halfW: 230, halfKg: 9.8 },
+        { name: 'ROE Graphite 2.6', pW: 192, pH: 384, mW: 500, mH: 1000, watt: 320, kg: 9, halfW: 160, halfKg: 5.2 }
+    ];
+    let myPanels = [], saveWarned = false;
+
+    const screenColors = [
+        {a: 'rgba(255, 50, 50, 0.1)', b: 'rgba(255, 50, 50, 0.15)'}, {a: 'rgba(50, 255, 50, 0.1)', b: 'rgba(50, 255, 50, 0.15)'},
+        {a: 'rgba(50, 100, 255, 0.1)', b: 'rgba(50, 100, 255, 0.15)'}, {a: 'rgba(50, 255, 255, 0.1)', b: 'rgba(50, 255, 255, 0.15)'},
+        {a: 'rgba(255, 50, 255, 0.1)', b: 'rgba(255, 50, 255, 0.15)'}, {a: 'rgba(255, 255, 50, 0.1)', b: 'rgba(255, 255, 50, 0.15)'}
+    ];
+
+    const dataThemes = [
+        { main: '#ff4747', bg: 'rgba(255,71,71,0.15)', text: 'white' }, { main: '#32ff32', bg: 'rgba(50,255,50,0.15)', text: 'black' },
+        { main: '#32a0ff', bg: 'rgba(50,160,255,0.15)', text: 'white' }, { main: '#00f2ff', bg: 'rgba(0,242,255,0.15)', text: 'black' },
+        { main: '#ff32f2', bg: 'rgba(255,50,242,0.15)', text: 'white' }, { main: '#e6e600', bg: 'rgba(230,230,0,0.15)', text: 'black' }
+    ];
+
+    function getPathStyle(p, s) {
+        if (p.type === 'power') return { main: '#ffcc00', bg: 'rgba(255,204,0,0.15)', text: 'black', dotted: true };
+        const overrideMatch = p.name.match(/(?:^|\s|-|_)([a-zA-Z])\s*\d+\s*$/);
+        if (overrideMatch) return dataThemes[(overrideMatch[1].toUpperCase().charCodeAt(0) - 65) % 6];
+        const uniquePrefixes = [...new Set(s.paths.filter(x => x.type === 'signal').map(x => x.name.replace(/\d+$/, "").trim()))];
+        return dataThemes[uniquePrefixes.indexOf(p.name.replace(/\d+$/, "").trim()) % 6] || dataThemes[0];
+    }
+
+    function applyTransform() { $('export-container').style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`; }
+    
+    const viewport = $('viewport');
+    viewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        if (e.ctrlKey) {
+            const r = viewport.getBoundingClientRect();
+            const mx = e.clientX - r.left, my = e.clientY - r.top;
+            const oldZoom = zoom;
+            zoom = Math.min(Math.max(0.05, zoom * Math.pow(0.999, e.deltaY)), 3);
+            panX = mx - (mx - panX) * zoom / oldZoom; panY = my - (my - panY) * zoom / oldZoom;
+        } else { panX -= e.deltaX; panY -= e.deltaY; }
+        applyTransform();
+    }, { passive: false });
+    
+    viewport.addEventListener('mousedown', (e) => { if(e.button === 1 || (e.button === 0 && e.altKey)) isPanning = true; });
+    window.addEventListener('mousemove', (e) => { if(isPanning) { panX += e.movementX; panY += e.movementY; applyTransform(); } });
+    window.addEventListener('mouseup', () => { if (isDrawing) save(); isPanning = isDrawing = false; });
+
+    function setLogo(src) {
+        customLogoSrc = src || null; logoRatio = 1;
+        if (!customLogoSrc) return renderWorkspace();
+        const img = new Image();
+        img.onload = () => { if (img.naturalWidth && img.naturalHeight) logoRatio = img.naturalWidth / img.naturalHeight; renderWorkspace(); };
+        img.onerror = () => renderWorkspace();
+        img.src = customLogoSrc;
+    }
+
+    // Name and logo in the middle of a screen, sized so that both stay inside it.
+    function brandingHTML(s, w, h) {
+        const nameSize = Math.min(Math.min(w, h) * 0.15, w * 0.9 / (Math.max(1, s.name.length) * 0.75));
+        const name = `<div style="font-size:${nameSize}px; font-weight:900; line-height:1; white-space:nowrap;">${s.name}</div>`;
+        if (!$('showLogos').checked) return name;
+        const ratio = customLogoSrc ? logoRatio : 1, logoH = Math.min(h * 0.45, w * 0.8 / ratio), top = h * 0.04;
+        if (customLogoSrc) return name + `<img src="${customLogoSrc}" style="width:${logoH * ratio}px; height:${logoH}px; margin-top:${top}px;">`;
+        return name + `<div style="width:${logoH}px; height:${logoH}px; box-sizing:border-box; border:${logoH * 0.06}px solid white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:${logoH * 0.5}px; line-height:1; font-weight:900; margin-top:${top}px;">W</div>`;
+    }
+
+    function handleLogoUpload(e) {
+        const reader = new FileReader();
+        if (!e.target.files[0]) return;
+        reader.onload = (ev) => { setLogo(ev.target.result); save(); };
+        reader.readAsDataURL(e.target.files[0]); e.target.value = '';
+    }
+
+    function addScreen() {
+        const last = screens[screens.length - 1];
+        screens.push({
+            id: Date.now(), name: "Screen " + (screens.length + 1),
+            gW: last ? last.gW : 4, gH: last ? last.gH : 4, pW: last ? last.pW : 200, pH: last ? last.pH : 200,
+            startX: last ? last.startX + (last.gW * last.pW) : 0, startY: last ? last.startY : 0,
+            wattPerPanel: last ? last.wattPerPanel : 150, kgPerPanel: last ? last.kgPerPanel : 9.5,
+            mmW: last ? last.mmW : 500, mmH: last ? last.mmH : 500, panelType: last ? last.panelType : '', halfW: last ? last.halfW : null, halfKg: last ? last.halfKg : null,
+            panelConfig: 'full', paths: []
+        });
+        activeScreenIdx = screens.length - 1; activePathIdx = -1; renderSidebar(); renderWorkspace(); save();
+    }
+
+    function getRowMetrics(s, r) {
+        const isH = (s.panelConfig === 'topHalf' && r === 0) || (s.panelConfig === 'bottomHalf' && r === s.gH - 1);
+        let y = 0; for (let i = 0; i < r; i++) y += (s.panelConfig === 'topHalf' && i === 0) || (s.panelConfig === 'bottomHalf' && i === s.gH - 1) ? s.pH / 2 : s.pH;
+        return { h: isH ? s.pH / 2 : s.pH, y, isH };
+    }
+
+    // Without data for a real half panel: half the power, 60 % of the weight.
+    const panelWatt = (s, isH) => isH ? (s.halfW || s.wattPerPanel * 0.5) : s.wattPerPanel;
+    const panelKg = (s, isH) => isH ? (s.halfKg || (s.kgPerPanel || 0) * 0.6) : (s.kgPerPanel || 0);
+    // Paths can hold points outside the grid after the grid was made smaller.
+    const visiblePoints = (p, s) => p.points.filter(pt => pt.c < s.gW && pt.r < s.gH);
+
+    function sizeText(s, totalGH) {
+        if (!s.mmW || !s.mmH || !s.pH) return '';
+        const m = mm => +(mm / 1000).toFixed(2);
+        return ` | ${m(s.gW * s.mmW)} x ${m(totalGH / s.pH * s.mmH)} m`;
+    }
+
+    function calculateScreenStats(s) {
+        let w = 0, kg = 0;
+        for(let r=0; r<s.gH; r++) {
+            const isH = getRowMetrics(s, r).isH;
+            w += s.gW * panelWatt(s, isH); kg += s.gW * panelKg(s, isH);
+        }
+        return { w, kg };
+    }
+
+    function renderSidebar() {
+        const list = $('screen-list'), filter = $('viewFilter'), curV = filter.value;
+        list.innerHTML = ''; filter.innerHTML = '<option value="all">View: All</option>';
+        
+        screens.forEach((s, i) => {
+            filter.appendChild(el('option', '', s.name, null, null));
+            filter.lastChild.value = i;
+            
+            const stats = calculateScreenStats(s);
+            let totalGH = 0; for(let r=0; r<s.gH; r++) totalGH += getRowMetrics(s, r).h;
+            
+            const card = el('div', `screen-card ${activeScreenIdx === i ? 'active' : ''}`, `
+                <div style="font-weight:bold; display:flex; justify-content:space-between;">${s.name} <span style="color:red" onclick="deleteScreen(${i})">×</span></div>
+                <div style="font-size:10px; opacity:0.6;">${s.gW}x${s.gH} Grid | ${s.gW * s.pW}x${totalGH} | ${s.panelConfig === 'full' ? 'Full' : (s.panelConfig === 'topHalf' ? 'Half Top' : 'Half Bottom')}${sizeText(s, totalGH)}</div>
+                <div class="screen-card-stats"><span>⚡ ${stats.w}W</span><span>⚖️ ${stats.kg.toFixed(1)}kg</span></div>
+            `, list);
+            card.onclick = () => { activeScreenIdx = i; activePathIdx = -1; renderSidebar(); renderWorkspace(); };
+        });
+        filter.value = curV; updateEditPanel();
+    }
+
+    function updateEditPanel() {
+        const panel = $('edit-controls');
+        if (activeScreenIdx === -1) return panel.style.display = 'none';
+        panel.style.display = 'flex';
+        
+        const s = screens[activeScreenIdx];
+        fillPanelTypes(s);
+        ['name', 'gW', 'gH', 'pW', 'pH', 'sX', 'sY', 'config', 'watt', 'kg', 'mW', 'mH'].forEach(id => {
+            const valMap = { name: s.name, gW: s.gW, gH: s.gH, pW: s.pW, pH: s.pH, sX: s.startX, sY: s.startY, config: s.panelConfig || 'full', watt: s.wattPerPanel, kg: s.kgPerPanel || 0, mW: s.mmW || '', mH: s.mmH || '' };
+            $(`e-${id}`).value = valMap[id];
+        });
+        
+        const pathList = $('local-path-editor'); pathList.innerHTML = '';
+        s.paths.forEach((p, pi) => {
+            const style = getPathStyle(p, s);
+            const row = el('div', 'path-row', `
+                <input type="text" value="${p.name}" oninput="screens[${activeScreenIdx}].paths[${pi}].name=this.value; renderWorkspace(); save();" onchange="renderSidebar(); save();" style="width:70px">
+                <button class="btn btn-mini" onclick="quickDraw(${pi}, 'up')">↑</button><button class="btn btn-mini" onclick="quickDraw(${pi}, 'down')">↓</button>
+                <button class="btn btn-mini" onclick="activePathIdx=${pi}; renderSidebar();">Draw</button>
+                <button class="btn btn-mini" style="background:#dc3545;" onclick="clearPath(${pi})">Clear</button>
+                <button class="btn btn-mini" style="background:#007bff;" onclick="quickName(${pi})">Q.Name</button>
+                <button class="btn btn-mini" style="background:#600; margin-left:auto;" onclick="screens[${activeScreenIdx}].paths.splice(${pi},1); activePathIdx=-1; renderSidebar(); renderWorkspace(); save();">×</button>
+            `, pathList, { background: style.bg, borderLeft: `5px solid ${style.main}`, borderColor: activePathIdx === pi ? 'var(--accent)' : '#444' });
+            row.onmouseenter = () => { hoverPathIdx = pi; renderWorkspace(); };
+            row.onmouseleave = () => { hoverPathIdx = -1; renderWorkspace(); };
+        });
+    }
+
+    function clearPath(idx) { screens[activeScreenIdx].paths[idx].points = []; renderWorkspace(); save(); }
+    
+    function quickName(idx) {
+        const s = screens[activeScreenIdx], p = s.paths[idx], m = p.name.match(/(.*?)(\d+)$/);
+        if (!m) return;
+        let num = parseInt(m[2], 10);
+        for (let i = idx + 1; i < s.paths.length; i++) if (s.paths[i].type === p.type) s.paths[i].name = m[1] + (++num);
+        renderSidebar(); renderWorkspace(); save();
+    }
+
+    function fillPanelTypes(s) {
+        const select = $('e-type'); select.innerHTML = '';
+        const option = (name, parent, value = name) => { const o = el('option', '', '', parent); o.textContent = name; o.value = value; };
+        option('Custom', select, '');
+        [['Library', panelLibrary], ['My types', myPanels]].forEach(([label, types]) => {
+            if (!types.length) return;
+            const group = el('optgroup', '', '', select); group.label = label;
+            types.forEach(t => option(t.name, group));
+        });
+        const known = [...panelLibrary, ...myPanels].some(t => t.name === s.panelType);
+        select.value = known ? s.panelType : '';
+        $('type-delete').style.display = myPanels.some(t => t.name === s.panelType) ? '' : 'none';
+    }
+
+    function applyPanelType() {
+        const s = screens[activeScreenIdx], t = [...panelLibrary, ...myPanels].find(t => t.name === $('e-type').value);
+        if (t) Object.assign(s, { pW: t.pW, pH: t.pH, mmW: t.mW, mmH: t.mH, wattPerPanel: t.watt, kgPerPanel: t.kg, halfW: t.halfW || null, halfKg: t.halfKg || null });
+        s.panelType = t ? t.name : '';
+        renderSidebar(); renderWorkspace(); save();
+    }
+
+    function savePanelType() {
+        const s = screens[activeScreenIdx], name = (prompt('Name of the panel type:', s.panelType || '') || '').trim();
+        if (!name) return;
+        if (panelLibrary.some(t => t.name.toLowerCase() === name.toLowerCase())) return alert('That name is already in the library. Choose another name.');
+        const old = myPanels.findIndex(t => t.name.toLowerCase() === name.toLowerCase());
+        if (old > -1 && !confirm(`Replace "${myPanels[old].name}"?`)) return;
+        const type = { name, pW: s.pW, pH: s.pH, mW: s.mmW, mH: s.mmH, watt: s.wattPerPanel, kg: s.kgPerPanel, halfW: s.halfW || null, halfKg: s.halfKg || null };
+        if (old > -1) myPanels[old] = type; else myPanels.push(type);
+        s.panelType = name; savePanels(); renderSidebar(); save();
+    }
+
+    function deletePanelType() {
+        const s = screens[activeScreenIdx];
+        if (!confirm(`Remove "${s.panelType}" from the list? Screens that use it keep their values.`)) return;
+        myPanels = myPanels.filter(t => t.name !== s.panelType);
+        savePanels(); renderSidebar();
+    }
+
+    function updateSelectedScreen() { 
+        const s = screens[activeScreenIdx], panelKeys = ['pW', 'pH', 'wattPerPanel', 'kgPerPanel', 'mmW', 'mmH'], before = panelKeys.map(k => s[k] || 0).join();
+        s.name = $('e-name').value; s.panelConfig = $('e-config').value;
+        ['gW', 'gH', 'pW', 'pH', 'startX', 'startY', 'wattPerPanel', 'kgPerPanel', 'mmW', 'mmH'].forEach(k => {
+            const map = { startX: 'sX', startY: 'sY', wattPerPanel: 'watt', kgPerPanel: 'kg', mmW: 'mW', mmH: 'mH' };
+            s[k] = +$(`e-${map[k] || k}`).value;
+        });
+        // Changed panel values no longer match the chosen type.
+        if (panelKeys.map(k => s[k] || 0).join() !== before) Object.assign(s, { panelType: '', halfW: null, halfKg: null });
+        renderWorkspace(); renderSidebar(); save(); 
+    }
+    
+    // A vertical path is repeated to the right. A horizontal one is repeated below, or above when it is nearer the bottom.
+    function nextPathPoints(s, type, points) {
+        if (!points.length) return [];
+        const span = key => { const v = points.map(pt => pt[key]); return { min: Math.min(...v), max: Math.max(...v), size: Math.max(...v) - Math.min(...v) + 1 }; };
+        const horizontal = points.length > 1 && points[0].r === points[1].r;
+        if (!horizontal) return points.map(pt => ({ c: pt.c + span('c').size, r: pt.r })).filter(pt => pt.c < s.gW);
+        const rows = span('r'), down = rows.min <= s.gH - 1 - rows.max;
+        const taken = pt => s.paths.some(x => x.type === type && x.points.some(o => o.c === pt.c && o.r === pt.r));
+        for (const step of down ? [rows.size, -rows.size] : [-rows.size, rows.size]) {
+            const copy = points.map(pt => ({ c: pt.c, r: pt.r + step })).filter(pt => pt.r >= 0 && pt.r < s.gH);
+            if (copy.length && !copy.some(taken)) return copy;
+        }
+        return [];
+    }
+
+    function addPath(type) { 
+        const s = screens[activeScreenIdx], same = s.paths.filter(x => x.type === type);
+        let name = type === 'signal' ? "Data 1" : "Pwr 1", newPoints = [];
+        if(same.length > 0) { 
+            const lastPath = same[same.length-1], m = lastPath.name.match(/(.*?)(\d+)$/);
+            name = m ? m[1] + (parseInt(m[2],10)+1) : lastPath.name + " 1"; 
+            newPoints = nextPathPoints(s, type, visiblePoints(lastPath, s));
+        }
+        s.paths.push({ type, name, points: newPoints }); activePathIdx = s.paths.length - 1; 
+        renderSidebar(); renderWorkspace(); save();
+    }
+
+    function renderWorkspace() {
+        const base = $('workspace-base'), view = $('viewFilter').value, cW = +$('canW').value, cH = +$('canH').value;
+        base.innerHTML = ''; Object.assign(base.style, { width: cW + 'px', height: cH + 'px' });
+        el('div', 'canvas-boundary', '', base, { width: cW + 'px', height: cH + 'px' });
+        
+        let grandP = 0, grandW = 0, grandK = 0, fullP = 0, halfP = 0;
+        screens.forEach((s, sIdx) => {
+            const stats = calculateScreenStats(s); grandW += stats.w; grandK += stats.kg;
+            let totalGH = 0; for(let r=0; r<s.gH; r++) totalGH += getRowMetrics(s, r).h;
+            
+            const grid = el('div', `grid-container ${view !== 'all' && view != sIdx ? 'faded' : ''}`, '', base, 
+                { width: (s.gW * s.pW) + 'px', height: totalGH + 'px', left: s.startX + 'px', top: s.startY + 'px' });
+            
+            el('div', 'center-branding', brandingHTML(s, s.gW * s.pW, totalGH), grid, { width: (s.gW * s.pW) + 'px', height: totalGH + 'px' });
+
+            for(let r=0; r<s.gH; r++) { 
+                const row = getRowMetrics(s, r);
+                for(let c=0; c<s.gW; c++) {
+                    grandP++; if(row.isH) halfP++; else fullP++;
+                    let inner = '';
+                    if($('showCoords').checked) inner += `<div class="coord-label">${c+1}, ${r+1}</div>`;
+                    if($('showTileRes').checked) inner += `<div class="res-label">${s.pW}x${row.h}</div>`;
+                    if(c === 0 && r === 0) inner += `<div class="start-px-label">X:${s.startX} Y:${s.startY}</div>`;
+                    
+                    const tile = el('div', 'tile', inner, grid, {
+                        width: s.pW + 'px', height: row.h + 'px', left: (c * s.pW) + 'px', top: row.y + 'px',
+                        background: (r+c)%2 === 0 ? screenColors[sIdx % 6].a : screenColors[sIdx % 6].b
+                    });
+
+                    if(view === 'all' || view == sIdx) {
+                        tile.onmousedown = (e) => { if(e.button===0 && !e.altKey && activeScreenIdx == sIdx && activePathIdx > -1) { isDrawing = true; tryAddPoint(s, s.paths[activePathIdx], c, r); renderWorkspace(); } };
+                        tile.onmouseenter = (e) => { if(isDrawing && e.buttons === 1 && activeScreenIdx == sIdx && activePathIdx > -1) { tryAddPoint(s, s.paths[activePathIdx], c, r); renderWorkspace(); } };
+                    }
+                }
+            }
+
+            const drawLayer = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            s.paths.forEach((p, pIdx) => {
+                const points = visiblePoints(p, s);
+                if (points.length === 0) return;
+                const style = getPathStyle(p, s), isSig = p.type === 'signal', off = isSig ? -(s.pW*0.15) : (s.pW*0.15);
+                const isDimmed = hoverPathIdx !== -1 && hoverPathIdx !== pIdx && activeScreenIdx === sIdx;
+                const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+                poly.classList.add('path-ele'); poly.setAttribute('data-type', p.type);
+
+                let pts = "";
+                points.forEach((pt, i) => {
+                    const rowM = getRowMetrics(s, pt.r), cx = (pt.c * s.pW) + (s.pW/2) + off, cy = rowM.y + (rowM.h/2) + off;
+                    pts += `${cx},${cy} `;
+                    const char = i === 0 ? (isSig?'S':'P') : (i === points.length-1 ? 'e' : '');
+                    if (char) {
+                        const sz = Math.max(12, s.pW * 0.12);
+                        el('div', `node-mark path-ele`, char, grid, { background: char==='e'?'#f44':style.main, color: style.text, width: sz+'px', height: sz+'px', fontSize: (sz*0.6)+'px', left: cx+'px', top: cy+'px', opacity: isDimmed ? "0.3" : "1" }).setAttribute('data-type', p.type);
+                    }
+                    if (i === 0) {
+                        let val = 0; points.forEach(pt2 => val += p.type==='signal' ? (s.pW * getRowMetrics(s, pt2.r).h) : panelWatt(s, getRowMetrics(s, pt2.r).isH));
+                        const fS = Math.max(9, s.pW * 0.08), overlapCount = s.paths.filter(x => { const first = visiblePoints(x, s)[0]; return first && first.c === pt.c && first.r === pt.r; }).indexOf(p);
+                        el('div', `run-header path-ele`, `${p.name}: ${p.type==='signal'? val.toLocaleString()+'px' : val+'W'}`, grid, { background: style.main, color: style.text, fontSize: fS+'px', padding: `${fS/5}px ${fS/1.2}px`, left: (pt.c * s.pW + 2)+'px', top: (rowM.y + 2 + (overlapCount * (fS + 12)))+'px', opacity: isDimmed ? "0.3" : "1" }).setAttribute('data-type', p.type);
+                    }
+                });
+                poly.setAttribute('points', pts); poly.style.stroke = style.main; poly.style.strokeWidth = (hoverPathIdx === pIdx && activeScreenIdx === sIdx) ? Math.max(6, s.pW * 0.06) : Math.max(3, s.pW * 0.04); poly.style.opacity = isDimmed ? "0.3" : "1";
+                if (style.dotted) poly.setAttribute('stroke-dasharray', '2, 12'); drawLayer.appendChild(poly);
+            });
+            grid.appendChild(drawLayer); 
+            
+            el('div', 'res-wrapper', `<div class="screen-res-label-inner">${s.gW * s.pW}x${totalGH}</div>`, grid, { width: (s.gW * s.pW) + 'px', height: totalGH + 'px' });
+        });
+
+        el('div', 'canvas-hud', `<h2>${$('projTitle').value}</h2><div style="font-size:14px; font-family:monospace; opacity:0.8;">${grandP} PANELS (${fullP} Full${halfP>0?`, ${halfP} Half`:''}) | ${(grandW/1000).toFixed(2)}kW | ${grandK.toFixed(1)}kg</div>`, base);
+        applyTransform();
+    }
+
+    function tryAddPoint(s, p, c, r) { if (!s.paths.some(x => x.type === p.type && x.points.some(pt => pt.c === c && pt.r === r))) p.points.push({c, r}); }
+    function quickDraw(idx, dir) { 
+        const s = screens[activeScreenIdx], p = s.paths[idx]; p.points = []; let col = 0;
+        while (col < s.gW) { if (!s.paths.some(x => x.type === p.type && x.points.some(pt => pt.c === col))) break; col++; }
+        if (col < s.gW) for(let r = dir === 'up' ? s.gH-1 : 0; dir === 'up' ? r >= 0 : r < s.gH; dir === 'up' ? r-- : r++) p.points.push({c:col, r});
+        renderWorkspace(); save(); 
+    }
+    function deleteScreen(idx) { event.stopPropagation(); if(confirm("Delete?")) { screens.splice(idx,1); activeScreenIdx=-1; renderSidebar(); renderWorkspace(); save(); } }
+    
+    // Keeps letters such as å, ä and ö, but nothing that a file system refuses.
+    const fileName = text => text.normalize('NFC').replace(/[\\/:*?"<>|\x00-\x1f]/g, '_').trim() || '_';
+    // Two screens can have the same name and size. Each must get a file of its own.
+    function uniqueName(used, name, ending) {
+        let result = name + ending;
+        for (let n = 2; used.has(result.toLowerCase()); n++) result = `${name} (${n})${ending}`;
+        used.add(result.toLowerCase());
+        return result;
+    }
+
+    async function exportToZip() {
+        const zip = new JSZip(), usedNames = new Set(), exportParts = [], btn = $('export-btn'), bubble = $('donate-bubble');
+        btn.innerText = "Processing..."; btn.disabled = true; if (bubble) bubble.style.display = 'none';
+
+        const projName = $('projTitle').value || 'Project', fileProj = fileName(projName), canW = +$('canW').value, canH = +$('canH').value, workspace = $('export-container'), base = $('workspace-base');
+        const oldTransform = workspace.style.transform; workspace.style.transform = "none";
+        try {
+        
+            ['.canvas-hud', '.canvas-boundary'].forEach(cls => { const el = document.querySelector(cls); if(el) el.style.display = 'none'; });
+            const hudStatsText = document.querySelector('.canvas-hud') ? document.querySelector('.canvas-hud div').innerText : '';
+            const dataURLtoBlob = (dataurl) => { let arr = dataurl.split(','), bstr = atob(arr[1]), n = bstr.length, u8arr = new Uint8Array(n); while(n--) u8arr[n] = bstr.charCodeAt(n); return new Blob([u8arr], {type:arr[0].match(/:(.*?);/)[1]}); }
+
+            const grids = document.querySelectorAll('.grid-container');
+            for (let i = 0; i < screens.length; i++) {
+                const s = screens[i], clone = grids[i].cloneNode(true);
+                Object.assign(clone.style, { position: 'relative', left: '0', top: '0' }); clone.classList.remove('faded');
+                clone.querySelectorAll('.path-ele, svg').forEach(el => el.style.display = 'none');
+                exportParts.push(clone); document.body.appendChild(clone);
+            
+                let totalGH = 0; for(let r=0; r<s.gH; r++) totalGH += getRowMetrics(s, r).h;
+                const canvas = await html2canvas(clone, { backgroundColor: '#111', scale: 1, width: s.gW * s.pW, height: totalGH });
+                zip.file(uniqueName(usedNames, fileName(s.name), `_${s.gW * s.pW}x${totalGH}.png`), dataURLtoBlob(canvas.toDataURL()), {binary: true});
+                document.body.removeChild(clone);
+            }
+
+            document.querySelectorAll('.path-ele, svg').forEach(el => el.style.display = 'none'); 
+            zip.file(uniqueName(usedNames, fileProj, `_${canW}x${canH}.png`), dataURLtoBlob((await html2canvas(base, { backgroundColor: '#07080c', scale: 1 })).toDataURL()), {binary: true});
+            document.querySelectorAll('.path-ele, svg').forEach(el => el.style.display = ''); 
+
+            for (const t of ['Signal', 'Power']) {
+                const wrap = el('div', '', `<div style="color:white; text-align:center; margin-bottom:40px;"><h1 style="margin:0; font-family:sans-serif; font-size:64px;">${projName}</h1><h2 style="margin:0; font-family:sans-serif; font-size:42px; color:#aaa;">Front view ${t.toLowerCase()} path</h2></div><div style="position:absolute; top:40px; right:60px; text-align:right;"><h2 style="margin:0; font-size:42px; text-transform:uppercase; letter-spacing:2px; color:var(--accent); font-family:sans-serif;">${projName}</h2><div style="font-size:24px; font-family:monospace; color:var(--accent); opacity:0.8; margin-top:10px;">${hudStatsText}</div></div>`, document.body, { width: Math.max(canW + 200, (canH + 300) * 16/9) + 'px', height: Math.max(canW + 200, (canH + 300) * 16/9) * 9/16 + 'px', backgroundColor: 'black', position: 'absolute', top: '-9999px', left: '0', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' });
+                exportParts.push(wrap);
+                const contentWrap = el('div', '', '', wrap, { position: 'relative', width: canW + 'px', height: canH + 'px' });
+                contentWrap.appendChild(base.cloneNode(true));
+                wrap.querySelectorAll(`.path-ele[data-type="${t === 'Signal' ? 'power' : 'signal'}"]`).forEach(e => e.style.display = 'none');
+                const canvas = await html2canvas(wrap, { backgroundColor: 'black', scale: 2 });
+                zip.file(uniqueName(usedNames, fileProj, `_${canW}x${canH}_${t} path.png`), dataURLtoBlob(canvas.toDataURL()), {binary: true});
+                document.body.removeChild(wrap);
+            }
+            saveAs(await zip.generateAsync({type:"blob"}), `${fileProj}_Exports.zip`);
+        } catch (e) {
+            console.error(e); alert('The export failed: ' + e.message);
+        } finally {
+            exportParts.forEach(part => part.remove());
+            workspace.style.transform = oldTransform; if (bubble) bubble.style.display = '';
+            btn.innerText = "Export ZIP"; btn.disabled = false;
+            renderWorkspace();
+        }
+    }
+
+    function projectData() { return JSON.stringify({screens, title: $('projTitle').value, cW: $('canW').value, cH: $('canH').value, zoom, panX, panY, showLogos: $('showLogos').checked, customLogo: customLogoSrc}); }
+    function store(key, text) {
+        try { localStorage.setItem(key, text); saveWarned = false; }
+        catch (e) { if (!saveWarned) { saveWarned = true; alert('The browser could not save the project, probably because the logo is too large. Use Save JSON to keep your work.'); } }
+    }
+    function save() { store('wl_multi_v21', projectData()); }
+    function savePanels() { store('wl_panel_types', JSON.stringify(myPanels)); }
+    function applyProject(d) {
+        screens = d.screens || []; activeScreenIdx = activePathIdx = -1;
+        $('projTitle').value = d.title || 'NEW PROJECT'; $('canW').value = d.cW || 3840; $('canH').value = d.cH || 2160;
+        $('showLogos').checked = !!d.showLogos; 
+        zoom = d.zoom || 0.5; panX = d.panX ?? 100; panY = d.panY ?? 100;
+        renderSidebar(); $('viewFilter').value = 'all'; setLogo(d.customLogo);
+    }
+    function saveToFile() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([projectData()], {type:'application/json'})); a.download = `${fileName($('projTitle').value)}.json`; a.click(); }
+    function loadFromFile(e) {
+        const file = e.target.files[0], fr = new FileReader();
+        if (!file) return;
+        fr.onload = (ev) => {
+            let d; try { d = JSON.parse(ev.target.result); } catch (err) { d = null; }
+            if (!d || !Array.isArray(d.screens)) return alert('This is not a project file from the LED Tool.');
+            applyProject(d); save();
+        };
+        fr.readAsText(file); e.target.value = '';
+    }
+    function resetAll() { if(confirm("Reset?")) { localStorage.removeItem('wl_multi_v21'); location.reload(); } }
+    
+    window.onload = () => {
+        myPanels = JSON.parse(localStorage.getItem('wl_panel_types')) || [];
+        applyProject(JSON.parse(localStorage.getItem('wl_multi_v21')) || {});
+    };
+</script>
+</body>
+</html>

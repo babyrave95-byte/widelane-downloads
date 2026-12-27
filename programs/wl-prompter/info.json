@@ -1,0 +1,9 @@
+{
+  "name": "WL Prompter",
+  "description": "A teleprompter for Mac, Windows and the browser. Coming soon from Widelane.",
+  "icon": { "file": "wlprompter.webp", "width": 600, "height": 450 },
+  "intro": "A teleprompter for live events, for Mac, Windows and the browser. We are building it now.",
+  "requirements": "",
+  "versions": [],
+  "downloads": []
+}
