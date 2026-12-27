@@ -11,10 +11,10 @@
   "requirements": "Version {version}, for Chrome or Edge on a computer. Sending over NDI and links for other computers on the network need the app for Mac and Windows, which is coming soon.",
   "versions": [
     {
-      "version": "0.1.0",
+      "version": "0.1.1",
       "date": "2026-12-28",
       "news": [
-        "First version, in the browser",
+        "Works in the browser",
         "Write in the script while it is running",
         "Keyboard shortcuts like Autocue and Speakflow, or your own"
       ]
