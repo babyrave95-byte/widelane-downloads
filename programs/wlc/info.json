@@ -4,6 +4,10 @@
   "description": "Free video player and batch converter for the WLC1 codec, made for light 4K playback. Mac and Windows.",
   "intro": "A video codec for live shows, with a player and a converter. WLC1 lets the graphics card do the work, so 4K plays with little load on the processor.",
   "versions": [
+    { "version": "0.6.0", "date": "2026-12-28", "news": [
+      "Control both programs from Bitfocus Companion, with a module of their own",
+      "Files can be added to the Batch Transcoder queue by starting it with them"
+    ] },
     { "version": "0.5.0", "date": "2026-12-17", "news": [] }
   ],
   "products": [
@@ -12,17 +16,28 @@
       "text": "Plays WLC1, WLC2, ProRes, HAP, H.264 and NotchLC with sound, transparency and seamless loops.",
       "downloads": [
         { "label": "Download for Mac", "detail": "M1 or later", "size": "21 MB", "file": "WLC-Player-{version}-mac-arm64.dmg" },
-        { "label": "Download for Windows", "detail": "64-bit", "size": "53 MB", "file": "WLC-Player-{version}-win-x64.zip" }
+        { "label": "Download for Windows", "detail": "64-bit", "size": "55 MB", "file": "WLC-Player-{version}-win-x64.zip" }
       ] },
     { "id": "transcoder", "name": "WLC Batch Transcoder",
       "icon": { "file": "wlctranscoder.png", "width": 600, "height": 450 },
       "text": "Converts many files at once between the formats. Drop the files in, choose a format and start.",
       "downloads": [
         { "label": "Download for Mac", "detail": "M1 or later", "size": "22 MB", "file": "WLC-Batch-Transcoder-{version}-mac-arm64.dmg" },
-        { "label": "Download for Windows", "detail": "64-bit", "size": "54 MB", "file": "WLC-Batch-Transcoder-{version}-win-x64.zip" }
+        { "label": "Download for Windows", "detail": "64-bit", "size": "56 MB", "file": "WLC-Batch-Transcoder-{version}-win-x64.zip" }
       ] }
   ],
   "requirements": "Free and open source. Version {version}.\nMac needs macOS 15 or later. Windows needs version 10 or 11, AVX2 and OpenGL 3.2.",
+  "companion": {
+    "version": "1.0.0", "size": "44 kB", "file": "widelane-wlc-1.0.0.tgz",
+    "text": "One module for both WLC Player and WLC Batch Transcoder. Play, pause, jump, loop and choose audio tracks, with time left on the button. Start the transcoding queue and see how far it has come.",
+    "steps": [
+      "Open Companion on the computer where it runs. Go to Modules › Import module package and choose the downloaded file. Do not unpack it.",
+      "If Companion runs on another computer, click the Companion button at the bottom of WLC Player until it says Network. In WLC Batch Transcoder, choose The whole network under Bitfocus Companion.",
+      "In Companion, go to Connections and add Widelane: WLC Player or WLC Batch Transcoder. Add one connection for each program, choose the program and enter the address. WLC Player uses port 4876 and WLC Batch Transcoder 4886.",
+      "Go to Buttons › Presets › WLC and drag out the buttons you want."
+    ],
+    "note": "Needs version 0.6.0 of the programs or later and Companion 4.0 or later. The connection has no password, so use it on a network you trust."
+  },
   "sections": [
     { "title": "What is WLC1?", "content": [
       "Most codecs use the processor to unpack every picture. A WLC1 file is built so that the graphics card can work out each pixel by itself. The processor only has to read the file and pass it on.",
