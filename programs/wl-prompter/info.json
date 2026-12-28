@@ -1,21 +1,22 @@
 {
   "name": "WL Prompter",
-  "description": "A free teleprompter in the browser, with live script writing and the shortcuts of the professional programs. Apps for Mac and Windows with NDI are coming.",
+  "description": "A free teleprompter for Mac, Windows and the browser, with live script writing, NDI and links for other screens on the network.",
   "icon": {
     "file": "wlprompter.webp",
     "width": 600,
     "height": 450,
     "alt": "WL Prompter"
   },
-  "intro": "A teleprompter for live events. Write in the script while it is running, with the prompter in a window of its own.",
-  "requirements": "Version {version}, for Chrome or Edge on a computer. Sending over NDI and links for other computers on the network need the app for Mac and Windows, which is coming soon.",
+  "intro": "A teleprompter for live events. Write in the script while it is running, send the picture over NDI, or give someone on the network a link.",
+  "requirements": "Version {version}. Mac with macOS 13 or later, or 64-bit Windows 10 or 11.",
   "versions": [
     {
       "version": "0.1.1",
       "date": "2026-12-28",
       "news": [
-        "Works in the browser",
-        "Write in the script while it is running",
+        "First version, for Mac, Windows and the browser",
+        "Several people can write in the script while it is running",
+        "Send the prompter over NDI, to its own screen or as a link on the network",
         "Keyboard shortcuts like Autocue and Speakflow, or your own"
       ]
     }
@@ -23,9 +24,27 @@
   "downloads": [
     {
       "label": "Open in the browser",
-      "detail": "Nothing to install",
+      "detail": "Nothing to install. Without NDI and network links",
       "page": "tool.html?id=wl-prompter",
       "primary": true
+    },
+    {
+      "label": "Mac",
+      "detail": "Apple Silicon",
+      "size": "127 MB",
+      "file": "WL-Prompter-{version}-mac-arm64.dmg"
+    },
+    {
+      "label": "Mac",
+      "detail": "Intel",
+      "size": "134 MB",
+      "file": "WL-Prompter-{version}-mac-x64.dmg"
+    },
+    {
+      "label": "Windows",
+      "detail": "64-bit",
+      "size": "124 MB",
+      "file": "WL-Prompter-{version}-win-x64.exe"
     }
   ],
   "sections": [
@@ -37,11 +56,40 @@
             "Run order with stories, bookmarks and cloaking. Drag stories to move them",
             "Opens Word, RTF and text files",
             "Smooth scrolling in both directions, or a speed set from the time you have",
-            "Mirror the prompter screen",
-            "Messages to the speaker, countdown, clock and time left"
+            "Mirror the screen, NDI and link separately",
+            "Messages to the speaker, countdown, clock and time left",
+            "Remote control from a phone or over OSC"
           ]
         }
       ]
     }
+  ],
+  "help": [
+    "Your computer may warn you the first time, because the app is not registered with Apple or Microsoft.",
+    {
+      "heading": "Mac"
+    },
+    {
+      "steps": [
+        "Open the downloaded file and drag WL Prompter to Applications.",
+        "Open WL Prompter and close the warning.",
+        "Go to System Settings › Privacy & Security, scroll down and click Open Anyway."
+      ]
+    },
+    {
+      "heading": "Windows"
+    },
+    {
+      "steps": [
+        "Open the downloaded file.",
+        "If a blue warning appears, click More info and then Run anyway."
+      ]
+    }
+  ],
+  "terms": [
+    "By downloading or using WL Prompter you accept these terms.",
+    "WL Prompter is free and provided as is, without any warranty. As far as the law allows, Widelane, Vizrt NDI AB and their licensors are not liable for any damage, direct or indirect, that comes from using it.",
+    "WL Prompter includes the NDI® library, copyright Vizrt NDI AB. You may not modify, reverse engineer, disassemble or recompile the NDI library or its protocols, work around its technical limits, or remove its notices. You must follow the export laws that apply, including those of the United States. If you develop products that use WL Prompter's NDI output, you must follow the NDI SDK licence and pass on these NDI terms to your users.",
+    "NDI® is a registered trademark of Vizrt NDI AB. WL Prompter is not made or endorsed by them. More about NDI: [ndi.video](https://ndi.video)"
   ]
 }
