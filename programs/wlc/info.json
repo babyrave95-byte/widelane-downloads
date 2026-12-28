@@ -12,14 +12,14 @@
   ],
   "products": [
     { "id": "player", "name": "WLC Player",
-      "icon": { "file": "wlcplayer.png", "width": 600, "height": 450 },
+      "icon": { "file": "wlcplayer-icon.webp", "width": 400, "height": 400 },
       "text": "Plays WLC1, WLC2, ProRes, HAP, H.264 and NotchLC with sound, transparency and seamless loops.",
       "downloads": [
         { "label": "Download for Mac", "detail": "M1 or later", "size": "21 MB", "file": "WLC-Player-{version}-mac-arm64.dmg" },
         { "label": "Download for Windows", "detail": "64-bit", "size": "55 MB", "file": "WLC-Player-{version}-win-x64.zip" }
       ] },
     { "id": "transcoder", "name": "WLC Batch Transcoder",
-      "icon": { "file": "wlctranscoder.png", "width": 600, "height": 450 },
+      "icon": { "file": "wlctranscoder-icon.webp", "width": 400, "height": 400 },
       "text": "Converts many files at once between the formats. Drop the files in, choose a format and start.",
       "downloads": [
         { "label": "Download for Mac", "detail": "M1 or later", "size": "22 MB", "file": "WLC-Batch-Transcoder-{version}-mac-arm64.dmg" },

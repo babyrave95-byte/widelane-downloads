@@ -2,9 +2,9 @@
   "name": "WL Prompter",
   "description": "A free teleprompter for Mac, Windows and the browser, with live script writing, NDI and links for other screens on the network.",
   "icon": {
-    "file": "wlprompter.webp",
-    "width": 600,
-    "height": 450,
+    "file": "wlprompter-icon.webp",
+    "width": 400,
+    "height": 400,
     "alt": "WL Prompter"
   },
   "intro": "A teleprompter for live events. Write in the script while it is running, send the picture over NDI, or give someone on the network a link.",

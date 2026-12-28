@@ -1,7 +1,7 @@
 {
   "name": "WL Cue",
   "description": "Free cue player for shows on Windows. Plays video, audio, images and text from a cue list, with several screens, NDI and DeckLink.",
-  "icon": { "file": "wlcue.png", "width": 600, "height": 450 },
+  "icon": { "file": "wlcue-icon.webp", "width": 400, "height": 400 },
   "intro": "A cue player for shows and events. Build a list of video, audio, images and text, and press GO.",
   "versions": [
     { "version": "0.3.0", "date": "2026-12-28", "news": [

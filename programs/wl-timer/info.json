@@ -1,7 +1,7 @@
 {
   "name": "WL Timer",
   "description": "Free stage timer for Mac and Windows with two clocks, QLab countdowns and Companion control.",
-  "icon": { "file": "wltimer.webp", "width": 1200, "height": 900 },
+  "icon": { "file": "wltimer-icon.webp", "width": 400, "height": 400 },
   "intro": "A stage timer for live events. Run two clocks, show the time left in QLab and send messages to the stage.",
   "versions": [
     { "version": "0.4.0", "date": "2026-12-26", "news": [
