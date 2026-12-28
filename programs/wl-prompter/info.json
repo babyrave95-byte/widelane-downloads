@@ -15,6 +15,7 @@
       "date": "2026-12-28",
       "news": [
         "First version, for Mac, Windows and the browser",
+        "Control it from Bitfocus Companion, with a module of its own",
         "Several people can write in the script while it is running",
         "Send the prompter over NDI, to its own screen or as a link on the network",
         "Keyboard shortcuts like Autocue and Speakflow, or your own"
@@ -47,6 +48,18 @@
       "file": "WL-Prompter-{version}-win-x64.exe"
     }
   ],
+  "companion": {
+    "version": "1.0.0",
+    "size": "33 kB",
+    "file": "widelane-wlprompter-1.0.0.tgz",
+    "text": "Control WL Prompter from a Stream Deck. There are ready-made buttons for start and stop, speed, stories, messages to the speaker and the prompter screen. The buttons show the speed, the time left and which story is running.",
+    "steps": [
+      "Open Companion on the computer where it runs. Go to Modules › Import module package and choose the downloaded file. Do not unpack it.",
+      "In Companion, go to Connections and add Widelane: WL Prompter. If Companion runs on the same computer as WL Prompter, leave the address as it is. Otherwise enter the address of the computer with WL Prompter. The port is 4881.",
+      "Go to Buttons › Presets › WL Prompter and drag out the buttons you want."
+    ],
+    "note": "Works with the app for Mac and Windows, not with the version in the browser. Needs WL Prompter 0.1.1 or later and Companion 4.0 or later. The connection has no password, so use it on a network you trust."
+  },
   "sections": [
     {
       "title": "What it does",
