@@ -1,0 +1,192 @@
+{
+  "name": "WL Testpattern",
+  "description": "A free test pattern generator for screens, projectors and LED walls, with sync click, bit depth test and content areas. For Mac, Windows and the browser.",
+  "icon": {
+    "file": "wltestpattern-icon.webp",
+    "width": 400,
+    "height": 400,
+    "alt": "WL Testpattern"
+  },
+  "screenshot": {
+    "file": "wltestpattern.webp",
+    "width": 1920,
+    "height": 1200,
+    "alt": "WL Testpattern with colour bars, a sync clock, a bit depth test and a greyscale"
+  },
+  "intro": "Make test pictures and test films for screens, projectors and LED walls. Check geometry, colours, bit depth and sync, and show customers where to place their content.",
+  "requirements": "Free. Version {version}. Mac with macOS 13 or later, or 64-bit Windows 10 or 11. Use Chrome or Edge for the version in the browser.",
+  "versions": [
+    {
+      "version": "0.1.1",
+      "date": "2026-12-29",
+      "news": [
+        "First version, for Mac, Windows and the browser",
+        "Eight test patterns in any size, up to 36 million pixels",
+        "Test films with a flash and a click, to check that picture and sound are in sync",
+        "A bit depth test that shows if 8, 10 or 12 bits get through",
+        "Mark one or more content areas, with your own logo and text"
+      ]
+    }
+  ],
+  "downloads": [
+    {
+      "label": "Open in the browser",
+      "detail": "Nothing to install",
+      "page": "tool.html?id=wl-testpattern",
+      "primary": true
+    },
+    {
+      "label": "Mac",
+      "detail": "Apple Silicon",
+      "size": "122 MB",
+      "file": "WL-Testpattern-{version}-mac-arm64.dmg"
+    },
+    {
+      "label": "Mac",
+      "detail": "Intel",
+      "size": "129 MB",
+      "file": "WL-Testpattern-{version}-mac-x64.dmg"
+    },
+    {
+      "label": "Windows",
+      "detail": "64-bit",
+      "size": "121 MB",
+      "file": "WL-Testpattern-{version}-win-x64.exe"
+    }
+  ],
+  "sections": [
+    {
+      "title": "What it does",
+      "content": [
+        {
+          "list": [
+            "Everything in one picture, or one test at a time: grid, bit depth, sync, colour bars, greyscale, sharpness or a single colour",
+            "Sizes for LED walls too, such as 16384 × 2160, with your own tile size and numbered tiles",
+            "Shows the size, shape and frame rate in the picture, with your own text and logo",
+            "Shows the picture straight on a connected screen, or saves it as a film or a picture",
+            "The films can be looped without a gap"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Show where the content goes",
+      "content": [
+        "Draw one or more content areas and drag them into place. The picture shows the name, size and position of each area, so the customer knows exactly what to deliver. You can also add a safe margin.",
+        {
+          "image": {
+            "file": "wltestpattern-areas.webp",
+            "width": 1920,
+            "height": 1200,
+            "alt": "A wide screen with two content areas marked in red and blue"
+          }
+        }
+      ]
+    },
+    {
+      "title": "How to read the tests",
+      "content": [
+        {
+          "heading": "Sync"
+        },
+        "The mark should be at 0 when you hear the click. If it is to the right of 0 the sound is late, and to the left the sound is early. The scale is in milliseconds.",
+        {
+          "heading": "Bit depth"
+        },
+        "The numbers 8, 10 and 12 are hidden in dark fields. You can only read a number if that many bits get all the way through. The differences are very small, so dim the room.",
+        {
+          "note": "A computer normally sends 8 bits to its screens. To test 10 or 12 bits, export a film and play it from the machine you want to test. H.264 and HAP only have 8 bits."
+        }
+      ]
+    },
+    {
+      "title": "Which format should I choose?",
+      "content": [
+        {
+          "table": [
+            [
+              "Format",
+              "Good for",
+              "Bits per colour"
+            ],
+            [
+              "ProRes 4444",
+              "Most video programs and media servers",
+              "12"
+            ],
+            [
+              "ProRes 422 HQ",
+              "The most common master format",
+              "10"
+            ],
+            [
+              "WLC1",
+              "WL Cue and WLC Player, light to play",
+              "8, 10 or 12"
+            ],
+            [
+              "WLC2",
+              "WL Cue and WLC Player, lossless",
+              "8, 10 or 12"
+            ],
+            [
+              "H.264",
+              "PowerPoint, phones and TV sets",
+              "8"
+            ],
+            [
+              "HEVC (H.265)",
+              "TV sets and media players",
+              "8 or 10"
+            ],
+            [
+              "VP9",
+              "OBS, vMix and web pages",
+              "8 or 10"
+            ],
+            [
+              "HAP",
+              "Resolume, Millumin, disguise and others",
+              "8"
+            ],
+            [
+              "Uncompressed (v210)",
+              "When nothing may be compressed, large files",
+              "10"
+            ],
+            [
+              "PNG",
+              "Still pictures, or a picture sequence with the sound as WAV",
+              "8 or 16"
+            ]
+          ]
+        },
+        {
+          "note": "H.264, HEVC and VP9 use the encoders in your computer, so the choices differ between computers. Many computers cannot make HEVC in 10 bits. The program only offers what works on yours."
+        }
+      ]
+    }
+  ],
+  "help": [
+    "Your computer may warn you the first time, because the app is not registered with Apple or Microsoft.",
+    {
+      "heading": "Mac"
+    },
+    {
+      "steps": [
+        "Open the downloaded file and drag WL Testpattern to Applications.",
+        "Open WL Testpattern and close the warning.",
+        "Go to System Settings › Privacy & Security, scroll down and click Open Anyway."
+      ]
+    },
+    {
+      "heading": "Windows"
+    },
+    {
+      "steps": [
+        "Open the downloaded file.",
+        "If a blue warning appears, click More info and then Run anyway."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "name": "WL Names",
+  "description": "A free program that makes animated name tags with a transparent background from a list of names, for Mac, Windows and the browser.",
+  "icon": { "file": "wlnames-icon.webp", "width": 400, "height": 400, "alt": "WL Names" },
+  "screenshot": { "file": "wlnames.webp", "width": 1440, "height": 900, "alt": "WL Names with a design, the list of names and the settings" },
+  "intro": "Make name tags with a transparent background. Pick a design, paste your list of names and titles, and get one finished clip for each person.",
+  "requirements": "Version {version}. Mac with macOS 13 or later, or 64-bit Windows 10 or 11. Use Chrome or Edge for the version in the browser.",
+  "versions": [
+    {
+      "version": "0.3.1",
+      "date": "2026-12-29",
+      "news": [
+        "First version, for Mac, Windows and the browser",
+        "20 designs to start from, with your own colours, fonts, size and length",
+        "Paste a list from Excel and get one file for each name",
+        "ProRes 4444, WLC1, WLC2, HAP Alpha, WebM and PNG, all with alpha",
+        "Choose the bit depth where the format allows it"
+      ]
+    }
+  ],
+  "downloads": [
+    { "label": "Open in the browser", "detail": "Nothing to install. Your names stay on your computer", "page": "tool.html?id=wl-names", "primary": true },
+    { "label": "Mac", "detail": "Apple Silicon", "size": "124 MB", "file": "WL-Names-{version}-mac-arm64.dmg" },
+    { "label": "Mac", "detail": "Intel", "size": "131 MB", "file": "WL-Names-{version}-mac-x64.dmg" },
+    { "label": "Windows", "detail": "64-bit", "size": "123 MB", "file": "WL-Names-{version}-win-x64.exe" }
+  ],
+  "sections": [
+    {
+      "title": "What it does",
+      "content": [
+        {
+          "list": [
+            "Reads names, titles and companies from Excel, CSV or pasted text",
+            "Makes long names fit by themselves",
+            "One clip for each name, or three: in, hold and out, so the tag can stay up as long as you like",
+            "22 fonts included, and you can load your own",
+            "Matches colours with a picture: open it and click on the colour",
+            "Saves your own designs and whole projects"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Which format should I choose?",
+      "content": [
+        {
+          "table": [
+            ["Format", "Good for", "Bits per colour"],
+            ["ProRes 4444", "Premiere, After Effects, Final Cut, Resolve, QLab", "12"],
+            ["WLC1", "WL Cue and WLC Player, light to play", "8, 10 or 12"],
+            ["WLC2", "WL Cue and WLC Player, lossless", "8 or 12"],
+            ["HAP Alpha", "Resolume, Millumin and other media servers", "8"],
+            ["WebM (VP9)", "OBS and web pages, small files", "8"],
+            ["PNG", "Still pictures and picture sequences", "8 or 16"]
+          ]
+        }
+      ]
+    }
+  ],
+  "help": [
+    "Your computer may warn you the first time, because the app is not registered with Apple or Microsoft.",
+    { "heading": "Mac" },
+    { "steps": ["Open the downloaded file and drag WL Names to Applications.", "Open WL Names and close the warning.", "Go to System Settings › Privacy & Security, scroll down and click Open Anyway."] },
+    { "heading": "Windows" },
+    { "steps": ["Open the downloaded file.", "If a blue warning appears, click More info and then Run anyway."] }
+  ]
+}
