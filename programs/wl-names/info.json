@@ -7,6 +7,14 @@
   "requirements": "Version {version}. Mac with macOS 13 or later, or 64-bit Windows 10 or 11. Use Chrome or Edge for the version in the browser.",
   "versions": [
     {
+      "version": "0.3.2",
+      "date": "2026-12-29",
+      "news": [
+        "The version in the browser saves straight to Downloads. You can still choose a folder of your own",
+        "A clear message when the browser does not allow a folder"
+      ]
+    },
+    {
       "version": "0.3.1",
       "date": "2026-12-29",
       "news": [

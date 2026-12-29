@@ -8,7 +8,7 @@
     "alt": "WL Testpattern"
   },
   "screenshot": {
-    "file": "wltestpattern.webp",
+    "file": "wltestpattern-0.3.1.webp",
     "width": 1920,
     "height": 1200,
     "alt": "WL Testpattern with colour bars, a sync clock, a bit depth test and a greyscale"
@@ -16,6 +16,16 @@
   "intro": "Make test pictures and test films for screens, projectors and LED walls. Check geometry, colours, bit depth and sync, and show customers where to place their content.",
   "requirements": "Free. Version {version}. Mac with macOS 13 or later, or 64-bit Windows 10 or 11. Use Chrome or Edge for the version in the browser.",
   "versions": [
+    {
+      "version": "0.3.1",
+      "date": "2026-12-29",
+      "news": [
+        "In the browser, exports are saved straight to your Downloads folder. Before, Chrome could refuse the folder you chose",
+        "New test picture: grey with a yellow outline, a content area, and your logo and text in the middle",
+        "The bit depth test is easier to read: count the numbers instead of looking for a faint one",
+        "Choose to show only the 10 or only the 12, in a larger size"
+      ]
+    },
     {
       "version": "0.1.1",
       "date": "2026-12-29",
@@ -60,7 +70,7 @@
       "content": [
         {
           "list": [
-            "Everything in one picture, or one test at a time: grid, bit depth, sync, colour bars, greyscale, sharpness or a single colour",
+            "Everything in one picture, or one test at a time: grid, logo and content area, bit depth, sync, colour bars, greyscale, sharpness or a single colour",
             "Sizes for LED walls too, such as 16384 × 2160, with your own tile size and numbered tiles",
             "Shows the size, shape and frame rate in the picture, with your own text and logo",
             "Shows the picture straight on a connected screen, or saves it as a film or a picture",
@@ -75,7 +85,7 @@
         "Draw one or more content areas and drag them into place. The picture shows the name, size and position of each area, so the customer knows exactly what to deliver. You can also add a safe margin.",
         {
           "image": {
-            "file": "wltestpattern-areas.webp",
+            "file": "wltestpattern-areas-0.3.1.webp",
             "width": 1920,
             "height": 1200,
             "alt": "A wide screen with two content areas marked in red and blue"
@@ -93,7 +103,7 @@
         {
           "heading": "Bit depth"
         },
-        "The numbers 8, 10 and 12 are hidden in dark fields. You can only read a number if that many bits get all the way through. The differences are very small, so dim the room.",
+        "The numbers 10 and 12 stand four times each in dark fields. If you see all four 10s, 10 bits get all the way through. If one is missing, only 8 bits do. The four 12s work the same way. The differences are small, so dim the room. A device that adds noise (dithering) can show all four with fewer bits.",
         {
           "note": "A computer normally sends 8 bits to its screens. To test 10 or 12 bits, export a film and play it from the machine you want to test. H.264 and HAP only have 8 bits."
         }
