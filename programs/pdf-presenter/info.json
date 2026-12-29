@@ -26,7 +26,7 @@
     ],
     "note": "Works with the app for Mac and Windows, not with the version in the browser. Needs PDF Presenter 1.1.0 or later and Companion 4.0 or later. The connection has no password, so use it on a network you trust."
   },
-  "screenshot": { "file": "pdfpresenter-screen.jpg", "width": 1920, "height": 1080, "alt": "PDF Presenter with the current slide, the next slide and thumbnails of all slides" },
+  "screenshot": { "file": "pdfpresenter-1.1.0.webp", "width": 1920, "height": 1009, "alt": "PDF Presenter with the current slide, the next slide and thumbnails of all slides" },
   "sections": [
     { "title": "What the app does", "content": [
       { "list": [

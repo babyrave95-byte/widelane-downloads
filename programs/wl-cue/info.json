@@ -55,6 +55,7 @@
     ],
     "note": "Needs WL Cue 0.2.0 or later (0.5.1 for several cue lists) and Companion 4.0 or later. The connection has no password, so use it on a network you trust."
   },
+  "screenshot": { "file": "wlcue-0.5.2.webp", "width": 1920, "height": 1152, "alt": "WL Cue with a cue list, a film that plays, its sound curve and the active cues" },
   "sections": [
     { "title": "What it does", "content": [
       { "list": [

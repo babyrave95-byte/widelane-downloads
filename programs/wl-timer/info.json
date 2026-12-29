@@ -30,7 +30,7 @@
     ],
     "note": "Needs WL Timer 0.4.0 or later and Companion 4.0 or later. The connection has no password, so use it on a network you trust."
   },
-  "screenshot": { "file": "wltimer-screen.jpg", "width": 1920, "height": 1200, "alt": "WL Timer control window with a stage preview, two timers and a QLab countdown" },
+  "screenshot": { "file": "wltimer-0.4.0.webp", "width": 1920, "height": 1200, "alt": "WL Timer with a stage preview, two timers with speed control and a countdown for the running cue" },
   "sections": [
     { "title": "What it does", "content": [
       { "list": [

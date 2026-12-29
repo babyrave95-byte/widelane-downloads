@@ -60,6 +60,12 @@
     ],
     "note": "Works with the app for Mac and Windows, not with the version in the browser. Needs WL Prompter 0.1.1 or later and Companion 4.0 or later. The connection has no password, so use it on a network you trust."
   },
+  "screenshot": {
+    "file": "wlprompter-0.1.1.webp",
+    "width": 1920,
+    "height": 1200,
+    "alt": "WL Prompter with the run order, the script, the prompter picture and the controls"
+  },
   "sections": [
     {
       "title": "What it does",
