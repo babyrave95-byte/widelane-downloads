@@ -8,7 +8,7 @@
     "alt": "WL Testpattern"
   },
   "screenshot": {
-    "file": "wltestpattern-0.3.1.webp",
+    "file": "wltestpattern-0.4.1.webp",
     "width": 1920,
     "height": 1200,
     "alt": "WL Testpattern with colour bars, a sync clock, a bit depth test and a greyscale"
@@ -16,6 +16,14 @@
   "intro": "Make test pictures and test films for screens, projectors and LED walls. Check geometry, colours, bit depth and sync, and show customers where to place their content.",
   "requirements": "Free. Version {version}. Mac with macOS 13 or later, or 64-bit Windows 10 or 11. Use Chrome or Edge for the version in the browser.",
   "versions": [
+    {
+      "version": "0.4.1",
+      "date": "2026-12-29",
+      "news": [
+        "New test picture: a split with two sources side by side, 70/30, 50/50 or any other share",
+        "Your own names and colours, a gap and a margin, and your own picture in the background"
+      ]
+    },
     {
       "version": "0.3.1",
       "date": "2026-12-29",
@@ -70,7 +78,7 @@
       "content": [
         {
           "list": [
-            "Everything in one picture, or one test at a time: grid, logo and content area, bit depth, sync, colour bars, greyscale, sharpness or a single colour",
+            "Everything in one picture, or one test at a time: grid, logo and content area, split, bit depth, sync, colour bars, greyscale, sharpness or a single colour",
             "Sizes for LED walls too, such as 16384 × 2160, with your own tile size and numbered tiles",
             "Shows the size, shape and frame rate in the picture, with your own text and logo",
             "Shows the picture straight on a connected screen, or saves it as a film or a picture",
@@ -85,10 +93,24 @@
         "Draw one or more content areas and drag them into place. The picture shows the name, size and position of each area, so the customer knows exactly what to deliver. You can also add a safe margin.",
         {
           "image": {
-            "file": "wltestpattern-areas-0.3.1.webp",
+            "file": "wltestpattern-areas-0.4.1.webp",
             "width": 1920,
             "height": 1200,
             "alt": "A wide screen with two content areas marked in red and blue"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Plan a split",
+      "content": [
+        "Show two sources side by side, such as a camera and a presentation. Choose 30/70, 50/50, 70/30 or any other share. The picture shows the share, size and shape of each side. You can add a gap, a margin and your own picture behind them.",
+        {
+          "image": {
+            "file": "wltestpattern-split-0.4.1.webp",
+            "width": 1920,
+            "height": 1200,
+            "alt": "A split with a camera on the left and slides on the right"
           }
         }
       ]
