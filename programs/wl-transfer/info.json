@@ -1,0 +1,149 @@
+{
+  "name": "WL Transfer",
+  "description": "A free program that keeps folders the same on several computers, with Mac and Windows together, straight between the computers and without a cloud account.",
+  "icon": {
+    "file": "wltransfer-icon.webp",
+    "width": 400,
+    "height": 400,
+    "alt": "WL Transfer"
+  },
+  "screenshot": {
+    "file": "wltransfer.webp",
+    "width": 1920,
+    "height": 1200,
+    "alt": "WL Transfer with three folders and how far each computer has come"
+  },
+  "intro": "Keep a folder the same on all your computers. The files go straight between them, encrypted, without a cloud account.",
+  "requirements": "Free. Version {version}. Mac with macOS 13 or later, or 64-bit Windows 10 or 11.",
+  "versions": [
+    {
+      "version": "0.1.1",
+      "date": "2026-12-30",
+      "news": [
+        "First version, for Mac and Windows",
+        "Keeps folders the same on several computers, both ways or one way",
+        "Straight over your own network, without a cloud account",
+        "Show mode pauses everything or keeps the speed down",
+        "Deleted and replaced files are kept for 30 days, so you can bring them back"
+      ]
+    }
+  ],
+  "downloads": [
+    {
+      "label": "Mac",
+      "detail": "Apple Silicon",
+      "size": "137 MB",
+      "file": "WL-Transfer-{version}-mac-arm64.dmg"
+    },
+    {
+      "label": "Mac",
+      "detail": "Intel",
+      "size": "144 MB",
+      "file": "WL-Transfer-{version}-mac-x64.dmg"
+    },
+    {
+      "label": "Windows",
+      "detail": "64-bit",
+      "size": "133 MB",
+      "file": "WL-Transfer-{version}-win-x64.exe"
+    }
+  ],
+  "sections": [
+    {
+      "title": "What it does",
+      "content": [
+        {
+          "list": [
+            "Choose for each folder: both ways, or only from one computer",
+            "A computer that has got a part of a file passes it on, so the first one does not have to send everything to everyone",
+            "Shows how far each computer has come, and when all of them have everything",
+            "Check files reads every file and compares it with what the computers have agreed on",
+            "If the same file is changed on two computers, both versions are kept",
+            "A file is not seen on the other computer until all of it has arrived",
+            "Files that another computer deletes or replaces are kept for 30 days, or as long as you choose"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Get started",
+      "content": [
+        {
+          "steps": [
+            "Install WL Transfer on both computers.",
+            "Click Connect a computer and write the code from the other one. On the same network the short code is enough.",
+            "Say yes on the other computer. The code alone gives nobody your files.",
+            "Click Add folder, choose the folder and who should have it, and say yes on the other computer."
+          ]
+        },
+        {
+          "note": "At least one computer that has the files must be on. There is no copy in a cloud. This is not a backup: if you delete a file, it is deleted on the others too."
+        }
+      ]
+    },
+    {
+      "title": "During a show",
+      "content": [
+        "Show mode stops all folders on the computer, or keeps the speed down, until you end it. It stays on if the computer is restarted.",
+        {
+          "image": {
+            "file": "wltransfer-show-mode.webp",
+            "width": 1920,
+            "height": 1200,
+            "alt": "The choices in Show mode: pause all folders or go slowly"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Over the internet",
+      "content": [
+        "The local network is always used first. If the computers are in different places, WL Transfer can connect them over the internet instead. You can turn that off in Settings.",
+        {
+          "note": "Sync over the internet is new and has not been tested enough yet. Try it with a copy of your files before you rely on it. On a local network it has been tested between a Mac and a Windows computer."
+        },
+        "The files are encrypted between your computers. Over the internet, the computers find each other through the public servers of the Syncthing project. The servers can see the addresses of the computers, but not the files."
+      ]
+    },
+    {
+      "title": "Open source inside",
+      "content": [
+        "The files are moved by [Syncthing](https://syncthing.net), which is free and open source. WL Transfer includes Syncthing 2.2.0, unchanged, under the [Mozilla Public License 2.0](https://www.mozilla.org/en-US/MPL/2.0/). You find the source code [on GitHub](https://github.com/syncthing/syncthing/tree/v2.2.0). The licence is also in the program, under Settings. WL Transfer is made by Widelane and is not a product of the Syncthing project."
+      ]
+    }
+  ],
+  "help": [
+    "Your computer may warn you the first time, because the app is not registered with Apple or Microsoft.",
+    {
+      "heading": "Mac"
+    },
+    {
+      "steps": [
+        "Open the downloaded file and drag WL Transfer to Applications.",
+        "Open WL Transfer and close the warning.",
+        "Go to System Settings › Privacy & Security, scroll down and click Open Anyway.",
+        "If your Mac asks to find devices on the local network, click Allow."
+      ]
+    },
+    {
+      "heading": "Windows"
+    },
+    {
+      "steps": [
+        "Open the downloaded file.",
+        "If a blue warning appears, click More info and then Run anyway.",
+        "Say yes when Windows asks for permission to let the other computers reach WL Transfer."
+      ]
+    },
+    {
+      "heading": "The computers do not find each other"
+    },
+    {
+      "list": [
+        "Check that both are on the same network, and that it is set as a private network in Windows.",
+        "Use the long code instead of the short one.",
+        "Write the address of the other computer under Change."
+      ]
+    }
+  ]
+}
