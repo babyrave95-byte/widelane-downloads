@@ -98,9 +98,9 @@
     {
       "title": "Over the internet",
       "content": [
-        "The local network is always used first. If the computers are in different places, WL Transfer can connect them over the internet instead. You can turn that off in Settings.",
+        "The local network is always used first. If the computers are in different places, WL Transfer can connect them over the internet instead. You can turn that off in Settings. Use the long code to connect them, because the short code only works on the same network.",
         {
-          "note": "Sync over the internet is new and has not been tested enough yet. Try it with a copy of your files before you rely on it. On a local network it has been tested between a Mac and a Windows computer."
+          "note": "Sync over the internet is new. It has been tested between one Mac and one Windows computer on different networks, but not yet with a network that changes or drops out in the middle of a file. Try it with a copy of your files before you rely on it."
         },
         "The files are encrypted between your computers. Over the internet, the computers find each other through the public servers of the Syncthing project. The servers can see the addresses of the computers, but not the files."
       ]
