@@ -17,6 +17,15 @@
   "requirements": "Free. Version {version}. Mac with macOS 13 or later, or 64-bit Windows 10 or 11.",
   "versions": [
     {
+      "version": "0.1.2",
+      "date": "2026-12-30",
+      "news": [
+        "A computer that has not said yes yet shows \"Waiting for its yes\"",
+        "The amount left no longer jumps up for a moment after a new connection",
+        "Starts more reliably"
+      ]
+    },
+    {
       "version": "0.1.1",
       "date": "2026-12-30",
       "news": [
@@ -100,7 +109,7 @@
       "content": [
         "The local network is always used first. If the computers are in different places, WL Transfer can connect them over the internet instead. You can turn that off in Settings. Use the long code to connect them, because the short code only works on the same network.",
         {
-          "note": "Sync over the internet is new. It has been tested between one Mac and one Windows computer on different networks, but not yet with a network that changes or drops out in the middle of a file. Try it with a copy of your files before you rely on it."
+          "note": "Sync over the internet is new. It has been tested between one Mac and one Windows computer on different networks, and once with a network that changed in the middle of a file: it went on by itself after about 15 seconds. It has not been tested with a long loss of network or with a computer that goes to sleep. Try it with a copy of your files before you rely on it."
         },
         "The files are encrypted between your computers. Over the internet, the computers find each other through the public servers of the Syncthing project. The servers can see the addresses of the computers, but not the files."
       ]
