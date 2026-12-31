@@ -4,6 +4,9 @@
   "description": "Free video player and batch converter for the WLC1 codec, made for light 4K playback. Mac and Windows.",
   "intro": "A video codec for live shows, with a player and a converter. WLC1 lets the graphics card do the work, so 4K plays with little load on the processor.",
   "versions": [
+    { "version": "0.9.0", "date": "2026-12-31", "news": [
+      "Batch Transcoder can create NotchLC files, with 12 bits per colour and transparency"
+    ] },
     { "version": "0.8.0", "date": "2026-12-30", "news": [
       "Batch Transcoder can watch a folder and convert new files by itself, with the format you have chosen",
       "WLC Player shows 10 and 12 bits per colour on the screen, on Mac",
@@ -81,9 +84,10 @@
         ["ProRes 4444", "Editing with transparency", "10", "Yes"],
         ["HAP", "Media servers that need HAP", "8", "HAP Alpha only"],
         ["H.264", "Previews, web and email", "8", "No"],
-        ["NotchLC", "Can be played and converted, not created", "12", "Yes"]
+        ["NotchLC", "Media servers that play NotchLC", "12", "Yes"]
       ] },
       { "note": "Only WLC2 is lossless: every pixel is saved exactly. HAP has the lowest colour precision, so smooth gradients can show bands." },
+      { "note": "NotchLC is a format from Notch. The NotchLC encoder in WLC Batch Transcoder is our own. It is not made, tested or approved by Notch, so try your files in your media server before a show." },
       { "heading": "The four WLC1 levels" },
       { "table": [
         ["Level", "Best for", "Data, same clip", "Largest error in test pictures"],
@@ -109,7 +113,7 @@
       "Open the folder and start the .exe file. It needs the other files in the folder.",
       "If a blue warning appears, click More info and then Run anyway."
     ] },
-    "The Windows version is new and has not been tested with a real graphics card yet. Try it before you use it in a show."
+    "The Windows version is new, and has been tested on one computer with an Nvidia graphics card. Try it before you use it in a show."
   ],
   "footer": "Free software under the GNU GPL, version 3 or later. [Source code](https://github.com/babyrave95-byte/widelane-codec-source)"
 }
