@@ -10,6 +10,7 @@
   "intro": "A teleprompter for live events. Write in the script while it is running, send the picture over NDI, or give someone on the network a link.",
   "requirements": "Version {version}. Mac with macOS 13 or later, or 64-bit Windows 10 or 11.",
   "versions": [
+    { "version": "0.1.2", "date": "2027-01-02", "news": ["A log of what has happened, also after a crash. If the program closed unexpectedly, it tells you at the next start what went wrong"] },
     {
       "version": "0.1.1",
       "date": "2026-12-28",
@@ -32,13 +33,13 @@
     {
       "label": "Mac",
       "detail": "Apple Silicon",
-      "size": "127 MB",
+      "size": "128 MB",
       "file": "WL-Prompter-{version}-mac-arm64.dmg"
     },
     {
       "label": "Mac",
       "detail": "Intel",
-      "size": "134 MB",
+      "size": "135 MB",
       "file": "WL-Prompter-{version}-mac-x64.dmg"
     },
     {
@@ -51,7 +52,7 @@
   "companion": {
     "version": "1.0.0",
     "size": "33 kB",
-    "file": "widelane-wlprompter-1.0.0.tgz",
+    "file": "widelane-wlprompter-1.0.0.tgz", "tag": "wl-prompter-0.1.1",
     "text": "Control WL Prompter from a Stream Deck. There are ready-made buttons for start and stop, speed, stories, messages to the speaker and the prompter screen. The buttons show the speed, the time left and which story is running.",
     "steps": [
       "Open Companion on the computer where it runs. Go to Modules › Import module package and choose the downloaded file. Do not unpack it.",

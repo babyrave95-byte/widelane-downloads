@@ -4,6 +4,7 @@
   "icon": { "file": "wltimer-icon.webp", "width": 400, "height": 400 },
   "intro": "A stage timer for live events. Run two clocks, show the time left in QLab and send messages to the stage.",
   "versions": [
+    { "version": "0.4.1", "date": "2027-01-02", "news": ["A log of what has happened, also after a crash. If the program closed unexpectedly, it tells you at the next start what went wrong"] },
     { "version": "0.4.0", "date": "2026-12-26", "news": [
       "Own module for Bitfocus Companion, with ready-made buttons that show time, colour and alerts"
     ] },
@@ -16,12 +17,12 @@
   ],
   "downloads": [
     { "label": "Mac", "detail": "Apple Silicon (M1 or later)", "size": "128 MB", "file": "WL-TIMER-{version}-mac-arm64.dmg" },
-    { "label": "Mac", "detail": "Intel", "size": "135 MB", "file": "WL-TIMER-{version}-mac-x64.dmg" },
+    { "label": "Mac", "detail": "Intel", "size": "136 MB", "file": "WL-TIMER-{version}-mac-x64.dmg" },
     { "label": "Windows", "detail": "64-bit", "size": "124 MB", "file": "WL-TIMER-{version}-win-x64.exe" }
   ],
   "requirements": "Free. Version {version}. Mac needs macOS 13 or later.",
   "companion": {
-    "version": "1.0.0", "size": "39 kB", "file": "widelane-wltimer-1.0.0.tgz",
+    "version": "1.0.0", "size": "39 kB", "file": "widelane-wltimer-1.0.0.tgz", "tag": "wl-timer-0.4.0",
     "text": "Control WL Timer from a Stream Deck. The buttons show time, colour, progress, alerts and overtime. There are ready-made buttons for both timers, messages, stage status, QLab, web screens and NDI.",
     "steps": [
       "Open Companion on the computer where it runs. Go to Modules › Import module package and choose the downloaded file. Do not unpack it.",

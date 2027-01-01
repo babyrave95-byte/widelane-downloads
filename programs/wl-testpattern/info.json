@@ -16,6 +16,7 @@
   "intro": "Make test pictures and test films for screens, projectors and LED walls. Check geometry, colours, bit depth and sync, and show customers where to place their content.",
   "requirements": "Free. Version {version}. Mac with macOS 13 or later, or 64-bit Windows 10 or 11. Use Chrome or Edge for the version in the browser.",
   "versions": [
+    { "version": "0.4.2", "date": "2027-01-02", "news": ["A log of what has happened, also after a crash. If the program closed unexpectedly, it tells you at the next start what went wrong"] },
     {
       "version": "0.4.1",
       "date": "2026-12-29",

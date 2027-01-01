@@ -4,6 +4,7 @@
   "icon": { "file": "wlcue-icon.webp", "width": 400, "height": 400 },
   "intro": "A cue player for shows and events. Build a list of video, audio, images and text, and press GO.",
   "versions": [
+    { "version": "0.11.1", "date": "2027-01-02", "news": ["A log of what has happened, also after a crash. If the program closed unexpectedly, it tells you at the next start what went wrong"] },
     { "version": "0.11.0", "date": "2026-12-31", "news": [
       "Several computers can play the same show in sync. The show and its files are sent to them over the network",
       "A backup computer can take over with one press, and an extra computer can prepare the next part or run the show",
@@ -56,7 +57,7 @@
   ],
   "requirements": "Free and open source. Version {version}.\nMac needs M1 or later and macOS 15 or later. Windows needs version 10 or later, a processor with AVX2 and a graphics driver with OpenGL 3.2.",
   "companion": {
-    "version": "1.1.0", "size": "47 kB", "file": "widelane-wlcue-1.1.0.tgz",
+    "version": "1.1.0", "size": "47 kB", "file": "widelane-wlcue-1.1.0.tgz", "tag": "wl-cue-0.11.0",
     "text": "Control WL Cue from a Stream Deck. There are ready-made buttons for GO, standby, stop, pause, time left, master level, outputs, every cue list and every cue in the show.",
     "steps": [
       "Open Companion on the computer where it runs. Go to Modules › Import module package and choose the downloaded file. Do not unpack it.",
